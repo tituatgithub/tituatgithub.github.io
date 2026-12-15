@@ -3,16 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A multimodal crisis analysis system that combines satellite imagery, environmental indices, and geospatial records.">
+  <meta name="description" content="EcoSphere X combines satellite imagery, environmental indices, and geospatial records for city-level risk scoring and resource allocation.">
   <title>EcoSphere X — Divyansh Pathak</title>
   <link rel="stylesheet" href="../style.css">
   <script src="../theme.js"></script>
+
+  <style>
+    .eco-figure {
+      margin: 1.4rem 0 0;
+      padding: clamp(1rem, 4vw, 1.6rem);
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: color-mix(in srgb, var(--accent) 5%, var(--paper));
+    }
+
+    .eco-figure figcaption {
+      margin-bottom: 1rem;
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .eco-diagram {
+      display: block;
+      width: 100%;
+      max-width: 32rem;
+      height: auto;
+      margin: 0 auto;
+      font-family: inherit;
+    }
+
+    .eco-diagram .source {
+      fill: var(--paper);
+      stroke: var(--line);
+    }
+
+    .eco-diagram .graph {
+      fill: var(--paper);
+      stroke: var(--accent);
+      stroke-width: 2;
+    }
+
+    .eco-diagram .edge {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .eco-diagram text {
+      fill: var(--ink);
+      font-size: 16px;
+    }
+
+    .eco-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      gap: 1.25rem;
+      margin: 1.2rem 0;
+    }
+
+    .eco-results > div {
+      padding-left: .85rem;
+      border-left: 2px solid var(--accent);
+    }
+
+    .eco-results dt {
+      font-size: .95rem;
+    }
+
+    .eco-results dd {
+      margin: .2rem 0 0;
+      color: var(--ink);
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
 </head>
+
 <body data-source="projects/ecosphere-x.html">
   <a class="skip" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../index.html"><span aria-hidden="true">द</span> Divyansh</a>
+      <a class="brand" href="../index.html">
+        <span aria-hidden="true">द</span> Divyansh
+      </a>
+
       <div class="header-controls">
         <nav aria-label="Main navigation">
           <a href="../index.html#publications">Publications</a>
@@ -20,35 +99,112 @@
           <a href="../index.html#projects">Projects</a>
           <a href="../index.html#contact">Contact</a>
         </nav>
+
         <a class="cv" href="../cv.pdf">Résumé</a>
-        <button aria-label="Dark mode" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Dark mode"
+          aria-pressed="false"
+          data-theme-toggle
+          hidden
+        ><span aria-hidden="true"></span></button>
       </div>
     </div>
   </header>
+
   <main id="main" class="wrap">
     <article class="project-article">
       <header>
         <p class="eyebrow">Geospatial machine learning</p>
         <h1>EcoSphere X</h1>
-        <p class="lead">A multimodal crisis analysis system that combines satellite imagery, environmental indices, and geospatial records.</p>
+        <p class="lead">
+          Two cities can face a hazard of similar severity but have different
+          needs. Our team built EcoSphere X to assess city-level risk using
+          hazard severity, population, and the resources available locally.
+        </p>
       </header>
-      <section>
-        <h2>Question</h2>
-        <p>How can city-level hazard analysis account for both environmental severity and resource availability?</p>
+
+      <section aria-labelledby="approach-title">
+        <h2 id="approach-title">Connecting records across sources</h2>
+        <p>
+          Our team integrated satellite imagery, environmental indices, and
+          geospatial records from more than 50 regions. I worked on the
+          knowledge graph that connected records across these sources and on
+          the scoring method that brought the three risk factors together
+          for each city.
+        </p>
+
+        <figure class="eco-figure">
+          <figcaption>How the data sources fit together</figcaption>
+
+          <svg
+            class="eco-diagram"
+            viewBox="0 0 390 150"
+            role="img"
+            aria-labelledby="eco-diagram-title eco-diagram-desc"
+          >
+            <title id="eco-diagram-title">Three sources feed one knowledge graph</title>
+            <desc id="eco-diagram-desc">
+              Satellite imagery, environmental indices, and geospatial
+              records connect to a shared knowledge graph.
+            </desc>
+
+            <!-- Three incoming paths converge at a single junction. -->
+            <g class="edge">
+              <path d="M178 27 H193 Q203 27 203 37 V75"/>
+              <path d="M178 75 H228"/>
+              <path d="M178 123 H193 Q203 123 203 113 V75"/>
+              <path d="M222 69 L228 75 L222 81"/>
+            </g>
+
+            <g class="source">
+              <rect x="2" y="7" width="176" height="40" rx="7"/>
+              <rect x="2" y="55" width="176" height="40" rx="7"/>
+              <rect x="2" y="103" width="176" height="40" rx="7"/>
+            </g>
+
+            <rect class="graph" x="232" y="45" width="156" height="60" rx="9"/>
+
+            <g text-anchor="middle" dominant-baseline="middle">
+              <text x="90" y="27">Satellite imagery</text>
+              <text x="90" y="75">Environmental indices</text>
+              <text x="90" y="123">Geospatial records</text>
+              <text x="310" y="75" font-weight="650">Knowledge graph</text>
+            </g>
+          </svg>
+        </figure>
       </section>
-      <section>
-        <h2>Approach</h2>
-        <p>Our team integrated imagery, environmental indices, and geospatial data from more than 50 regions. I worked on a knowledge graph connecting records across sources and on city-level scoring that incorporated hazard severity, population, and resource availability.</p>
-      </section>
-      <section>
-        <h2>Results</h2>
-        <p>The system linked more than 1,000 entities and generated resource allocation recommendations for more than 30 regions. Team Muffin placed in the global top 30 at the SEED Hackathon.</p>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+
+        <dl class="eco-results">
+          <div>
+            <dt>Entities linked in the graph</dt>
+            <dd>1,000+</dd>
+          </div>
+          <div>
+            <dt>Regions with allocation recommendations</dt>
+            <dd>30+</dd>
+          </div>
+        </dl>
+
+        <p>
+          Team Muffin placed in the <strong>global top 30</strong> at the
+          SEED Hackathon.
+        </p>
       </section>
     </article>
   </main>
+
   <footer class="site-footer">
-    <div class="wrap"><span>Divyansh Pathak</span><a href="../index.html#projects">Back to projects</a></div>
+    <div class="wrap">
+      <span>Divyansh Pathak</span>
+      <a href="../index.html#projects">Back to projects</a>
+    </div>
   </footer>
+
   <script src="../edit.js"></script>
 </body>
 </html>
