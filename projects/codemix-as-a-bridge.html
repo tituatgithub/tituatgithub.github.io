@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I used logit-lens and token-rank analysis to study how multilingual LLMs retrieve factual answers across languages.">
+  <title>CodeMix as a Bridge — Divyansh Pathak</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body data-source="projects/codemix-as-a-bridge.html">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span aria-hidden="true">✦</span> divyansh</a>
+      <div class="header-controls">
+        <nav aria-label="Main navigation">
+          <a href="../index.html#publications">Publications</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <a class="cv" href="../cv.pdf">Résumé</a>
+        <button aria-label="Dark mode" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <article class="project-article">
+      <header>
+        <p class="eyebrow">BS thesis</p>
+        <h1>CodeMix as a Bridge</h1>
+        <p class="lead">I used logit-lens and token-rank analysis to study how multilingual LLMs retrieve factual answers across languages.</p>
+      </header>
+      <section>
+        <h2>Question</h2>
+        <p>Why can a multilingual language model recall a fact in one language and miss it in another?</p>
+      </section>
+      <section>
+        <h2>Approach</h2>
+        <p>We developed Translate-in-Thought, a training-free prompting method that asks a model to reformulate a query in English or code-mixed text before answering. I also examined correct-answer token ranks across layers to study where prompting methods began to diverge.</p>
+      </section>
+      <section>
+        <h2>Results</h2>
+        <p>The English reformulation variant improved mean accuracy by 17.8 percentage points over direct prompting across nine open-weight LLMs and 18 Indian languages. In our comparisons, code-mixed inputs brought accuracy to within about five percentage points of English.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><span>Divyansh Pathak</span><a href="../index.html#research">Back to research</a></div>
+  </footer>
+  <script src="../edit.js"></script>
+</body>
+</html>

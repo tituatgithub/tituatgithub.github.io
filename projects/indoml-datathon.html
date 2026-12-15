@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An AI tutor response classifier that reached 0.70 macro F1 and 0.87 accuracy on the Track 1 test set.">
+  <title>IndoML Datathon 2025 — Divyansh Pathak</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body data-source="projects/indoml-datathon.html">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span aria-hidden="true">✦</span> divyansh</a>
+      <div class="header-controls">
+        <nav aria-label="Main navigation">
+          <a href="../index.html#publications">Publications</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <a class="cv" href="../cv.pdf">Résumé</a>
+        <button aria-label="Dark mode" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <article class="project-article">
+      <header>
+        <p class="eyebrow">Natural language processing</p>
+        <h1>IndoML Datathon 2025</h1>
+        <p class="lead">An AI tutor response classifier that reached 0.70 macro F1 and 0.87 accuracy on the Track 1 test set.</p>
+      </header>
+      <section>
+        <h2>Question</h2>
+        <p>Can a classifier identify mistakes in AI tutor responses, including less common categories of error?</p>
+      </section>
+      <section>
+        <h2>Approach</h2>
+        <p>I fine-tuned DeBERTa-v3-base on MRBench V2 using five-fold cross-validation. I used semantics-preserving data augmentation for the minority class and experimented with class weights and thresholds for Track 2.</p>
+      </section>
+      <section>
+        <h2>Results</h2>
+        <p>The Track 1 system reached 0.70 macro F1 and 0.87 accuracy on 1,214 test examples, earning top performer recognition in the test phase. Recall for the minority TSE class rose from 0.43 to 0.76.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><span>Divyansh Pathak</span><a href="../index.html#projects">Back to projects</a></div>
+  </footer>
+  <script src="../edit.js"></script>
+</body>
+</html>

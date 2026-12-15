@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Action-aware post-training quantization for the 7B OpenVLA-OFT policy. At 3.0 bits per weight, the policy achieved 96.2% mean task success across 4,000 LIBERO episodes.">
+  <title>ActionSIC — Divyansh Pathak</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body data-source="projects/actionsic.html">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span aria-hidden="true">✦</span> divyansh</a>
+      <div class="header-controls">
+        <nav aria-label="Main navigation">
+          <a href="../index.html#publications">Publications</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <a class="cv" href="../cv.pdf">Résumé</a>
+        <button aria-label="Dark mode" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <article class="project-article">
+      <header>
+        <p class="eyebrow">Model compression</p>
+        <h1>ActionSIC</h1>
+        <p class="lead">Action-aware post-training quantization for the 7B OpenVLA-OFT policy. At 3.0 bits per weight, the policy achieved 96.2% mean task success across 4,000 LIBERO episodes.</p>
+      </header>
+      <section>
+        <h2>Question</h2>
+        <p>Can a robot policy use fewer bits per weight while retaining its ability to complete manipulation tasks?</p>
+      </section>
+      <section>
+        <h2>Approach</h2>
+        <p>I developed a post-training quantization pipeline for OpenVLA-OFT, along with a bit-exact weight archive and a streaming inference runtime.</p>
+      </section>
+      <section>
+        <h2>Results</h2>
+        <p>At 3.0 bits per weight, the policy reached 96.2% mean task success across 4,000 LIBERO episodes without fine-tuning. Peak GPU-reserved memory was 2.92 GiB.</p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><span>Divyansh Pathak</span><a href="../index.html#projects">Back to projects</a></div>
+  </footer>
+  <script src="../edit.js"></script>
+</body>
+</html>
