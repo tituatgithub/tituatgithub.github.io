@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How code-mixing and query reformulation affect factual recall in multilingual language models.">
+  <title>CodeMix as a Bridge — Divyansh Pathak</title>
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+  <style>
+    .bridge-figure {
+      margin: 1.4rem 0 0;
+      padding: clamp(1rem, 4vw, 1.8rem);
+      border: 1px solid var(--line, #aaa);
+      border-radius: .8rem;
+      background: color-mix(in srgb, var(--accent, #79518b) 5%, transparent);
+    }
+    .bridge-figure figcaption { font-weight: 650; color: var(--ink); }
+    .bridge-figure dl { margin: .9rem 0; }
+    .bridge-figure dl div {
+      display: grid;
+      grid-template-columns: minmax(7rem, 1fr) 3fr;
+      gap: .3rem 1rem;
+      padding: .7rem 0;
+      border-bottom: 1px solid var(--line, #aaa);
+    }
+    .bridge-figure dt { color: var(--accent); font-weight: 600; }
+    .bridge-figure dd { margin: 0; }
+    .bridge-figure .gain {
+      display: block;
+      font-size: clamp(2.8rem, 8vw, 4.5rem);
+      line-height: 1.1;
+      color: var(--accent);
+      letter-spacing: -.05em;
+      margin-top: 1rem;
+    }
+    .bridge-figure .unit { font-size: 1.05rem; font-weight: 600; }
+    .bridge-plot { margin: 1rem 0 .4rem; }
+    .bridge-track { height: .75rem; background: var(--line, #ddd); border-radius: 1rem; }
+    .bridge-bar { height: 100%; width: 89%; background: var(--accent, #79518b); border-radius: inherit; }
+    .bridge-axis { display: flex; justify-content: space-between; font-size: .85rem; padding-top: .3rem; }
+    .paper-link { text-decoration: underline; text-underline-offset: .2em; }
+    @media (max-width: 32rem) {
+      .bridge-figure dl div { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-source="projects/codemix-as-a-bridge.html">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><span aria-hidden="true">द</span> Divyansh</a>
+      <div class="header-controls">
+        <nav aria-label="Main navigation">
+          <a href="../index.html#publications">Publications</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+        <a class="cv" href="../cv.pdf">Résumé</a>
+        <button aria-label="Dark mode" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <article class="project-article">
+      <header>
+        <p class="eyebrow">BS thesis · Findings of EMNLP 2026</p>
+        <h1>CodeMix as a Bridge</h1>
+        <p class="lead">This part of my BS thesis was a subset of our broader EMNLP work on code-mixed language. Here I focus on factual recall. When the wording of a question changes across languages, what happens to the answer a model retrieves?</p>
+      </header>
+      <section>
+        <h2>One fact, three ways to ask</h2>
+        <p>Consider a question whose answer stays the same across languages. Changing the wording lets us test how consistently a model can retrieve that answer.</p>
+        <figure class="bridge-figure">
+          <figcaption>An illustrative example of parallel questions</figcaption>
+          <dl>
+            <div><dt>English</dt><dd>What is the capital of Japan?</dd></div>
+            <div><dt>Hindi</dt><dd lang="hi">जापान की राजधानी क्या है?</dd></div>
+            <div><dt>Hindi–English</dt><dd lang="hi">जापान की <span lang="en">capital</span> क्या है?</dd></div>
+          </dl>
+          <p>Expected answer in all three cases: <strong>Tokyo</strong>.</p>
+        </figure>
+      </section>
+      <section>
+        <h2>What changes inside the model?</h2>
+        <p>We developed Translate-in-Thought, a training-free prompting method that asks the model to reformulate a question in English or code-mixed text before answering. Direct prompting provides the baseline: the model answers the original question immediately.</p>
+        <p>I used the logit lens to inspect the model layer by layer. At each layer, I tracked where the correct answer token ranked among possible next tokens. This let me examine where the prompting methods began to diverge, even when looking only at the final answer would hide that difference.</p>
+      </section>
+      <section>
+        <h2>How much did reformulation help?</h2>
+        <figure class="bridge-figure">
+          <figcaption>Mean accuracy gain over direct prompting</figcaption>
+          <strong class="gain">+17.8</strong>
+          <span class="unit">percentage points with English reformulation</span>
+          <div class="bridge-plot" aria-hidden="true">
+            <div class="bridge-track"><div class="bridge-bar"></div></div>
+            <div class="bridge-axis"><span>0</span><span>5</span><span>10</span><span>15</span><span>20 pp</span></div>
+          </div>
+          <p>Average across nine open-weight language models and 18 Indian languages. Zero marks the direct-prompting baseline.</p>
+        </figure>
+        <p>In a separate comparison of input languages, code-mixed questions brought accuracy to within about five percentage points of English. That comparison asks how close code-mixed input comes to English, while the figure measures the gain from changing the prompting method.</p>
+      </section>
+      <section>
+        <h2>The broader paper</h2>
+        <p>Our paper compares representations of parallel English, Hindi, and Hindi–English text using representation similarity, token saliency, and uncertainty. <a class="paper-link" href="https://aclanthology.org/2026.findings-emnlp.1748/">Read <i>Neither Here Nor There</i> on ACL Anthology.</a></p>
+      </section>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><span>Divyansh Pathak</span><a href="../index.html#research">Back to research</a></div>
+  </footer>
+  <script src="../edit.js"></script>
+</body>
+</html>
