@@ -3,16 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A retrieval system over more than 10,000 crash reports that combines accident narratives with structured records.">
+  <meta name="description" content="A FAISS-based retrieval system that combines crash narratives and structured records from more than 10,000 reports to support risk analysis across more than 25 high-risk zones.">
   <title>National Road Safety Hackathon — Divyansh Pathak</title>
   <link rel="stylesheet" href="../style.css">
   <script src="../theme.js"></script>
+
+  <style>
+    .road-figure {
+      margin: 1.4rem 0 0;
+      padding: clamp(1rem, 4vw, 1.6rem);
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: color-mix(in srgb, var(--accent) 5%, var(--paper));
+    }
+
+    .road-figure figcaption {
+      margin-bottom: 1.2rem;
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .road-inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 0;
+    }
+
+    .road-inputs > div {
+      padding: .85rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      background: var(--paper);
+    }
+
+    .road-inputs dt,
+    .road-summary strong {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .road-inputs dd {
+      margin: .3rem 0 0;
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+
+    /* Join the two sources before the summary. */
+    .road-connector {
+      display: block;
+      width: 100%;
+      height: 2.25rem;
+      color: var(--accent);
+    }
+
+    .road-summary {
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: .75rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: .55rem;
+      background: var(--paper);
+      text-align: center;
+    }
+
+    @media (max-width: 35rem) {
+      .road-inputs {
+        grid-template-columns: 1fr;
+        gap: .6rem;
+      }
+
+      .road-connector .road-branches {
+        display: none;
+      }
+
+      .road-connector .road-stem {
+        d: path("M 50 0 V 33");
+      }
+    }
+  </style>
 </head>
+
 <body data-source="projects/road-safety.html">
   <a class="skip" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../index.html"><span aria-hidden="true">द</span> Divyansh</a>
+      <a class="brand" href="../index.html">
+        <span aria-hidden="true">द</span> Divyansh
+      </a>
+
       <div class="header-controls">
         <nav aria-label="Main navigation">
           <a href="../index.html#publications">Publications</a>
@@ -20,35 +101,101 @@
           <a href="../index.html#projects">Projects</a>
           <a href="../index.html#contact">Contact</a>
         </nav>
+
         <a class="cv" href="../cv.pdf">Résumé</a>
-        <button aria-label="Dark mode" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Dark mode"
+          aria-pressed="false"
+          data-theme-toggle
+          hidden
+        ><span aria-hidden="true"></span></button>
       </div>
     </div>
   </header>
+
   <main id="main" class="wrap">
     <article class="project-article">
       <header>
         <p class="eyebrow">Retrieval-augmented generation</p>
         <h1>National Road Safety Hackathon</h1>
-        <p class="lead">A retrieval system over more than 10,000 crash reports that combines accident narratives with structured records.</p>
+        <p class="lead">
+          What do crash reports tell us about a high-risk area? I built
+          a retrieval system that brought incident narratives together
+          with structured crash records to help answer that question.
+        </p>
       </header>
-      <section>
-        <h2>Question</h2>
-        <p>Can incident narratives help explain what contributes to crash risk in a particular area?</p>
+
+      <section aria-labelledby="approach-title">
+        <h2 id="approach-title">Finding relevant reports</h2>
+        <p>
+          I used dense embeddings to represent incident narratives and
+          FAISS to find reports with similar descriptions. Metadata filters
+          narrowed the search to records relevant to the area under review.
+        </p>
+
+        <figure class="road-figure">
+          <figcaption>Two sources of evidence for each zone</figcaption>
+
+          <dl class="road-inputs">
+            <div>
+              <dt>Incident narratives</dt>
+              <dd>Search the written accounts for relevant descriptions of crashes.</dd>
+            </div>
+            <div>
+              <dt>Structured records</dt>
+              <dd>Use recorded fields to narrow the set of incidents being compared.</dd>
+            </div>
+          </dl>
+
+          <svg
+            class="road-connector"
+            viewBox="0 0 100 34"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <g fill="none" stroke="currentColor" stroke-width="1.5">
+              <path
+                class="road-branches"
+                d="M25 0 V12 H75 V0"
+                vector-effect="non-scaling-stroke"
+              />
+              <path
+                class="road-stem"
+                d="M50 12 V33"
+                vector-effect="non-scaling-stroke"
+              />
+            </g>
+          </svg>
+
+          <p class="road-summary">
+            <strong>Zone-level summary</strong><br>
+            Reported factors associated with the risk estimate
+          </p>
+        </figure>
       </section>
-      <section>
-        <h2>Approach</h2>
-        <p>I built a FAISS-based retrieval system with dense embeddings and metadata filters. It combined structured crash records with incident narratives for zone-level risk analysis.</p>
-      </section>
-      <section>
-        <h2>Results</h2>
-        <p>The system analyzed more than 25 high-risk zones and summarized factors behind their risk estimates to support policy review.</p>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <p>
+          The system covered <strong>more than 10,000 crash reports</strong>
+          and analyzed <strong>more than 25 high-risk zones</strong>.
+          For each zone, it summarized the factors behind the risk estimate
+          so policy reviewers could examine the local context.
+        </p>
       </section>
     </article>
   </main>
+
   <footer class="site-footer">
-    <div class="wrap"><span>Divyansh Pathak</span><a href="../index.html#projects">Back to projects</a></div>
+    <div class="wrap">
+      <span>Divyansh Pathak</span>
+      <a href="../index.html#projects">Back to projects</a>
+    </div>
   </footer>
+
   <script src="../edit.js"></script>
 </body>
 </html>
