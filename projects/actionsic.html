@@ -3,16 +3,142 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Action-aware post-training quantization for the 7B OpenVLA-OFT policy. At 3.0 bits per weight, the policy achieved 96.2% mean task success across 4,000 LIBERO episodes.">
+  <meta name="description" content="ActionSIC compresses the 7B OpenVLA-OFT policy to 3.0 bits per weight. It achieved 96.2% mean task success across 4,000 LIBERO episodes with 2.92 GiB peak GPU-reserved memory.">
   <title>ActionSIC — Divyansh Pathak</title>
   <link rel="stylesheet" href="../style.css">
   <script src="../theme.js"></script>
+
+  <style>
+    .actionsic-figure {
+      margin: 1.5rem 0 0;
+      padding: clamp(1rem, 4vw, 1.75rem);
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: color-mix(in srgb, var(--accent) 5%, var(--paper));
+    }
+
+    .actionsic-figure figcaption {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    /* The three stages stack vertically on smaller screens. */
+    .actionsic-pipeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .actionsic-pipeline li {
+      border-top: 2px solid var(--accent);
+      padding-top: .7rem;
+    }
+
+    .actionsic-pipeline strong,
+    .actionsic-pipeline span {
+      display: block;
+    }
+
+    .actionsic-pipeline strong {
+      margin-bottom: .3rem;
+      color: var(--ink);
+    }
+
+    .actionsic-pipeline span {
+      font-size: .95rem;
+      line-height: 1.55;
+    }
+
+    .actionsic-score {
+      display: block;
+      margin: .65rem 0 .25rem;
+      color: var(--accent);
+      font-size: clamp(3rem, 8vw, 4.75rem);
+      font-weight: 700;
+      letter-spacing: -.06em;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .actionsic-chart {
+      margin: 1.25rem 0;
+    }
+
+    .actionsic-track {
+      height: .85rem;
+      overflow: hidden;
+      border-radius: 1rem;
+      background: var(--line);
+    }
+
+    .actionsic-fill {
+      width: 96.2%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+    }
+
+    .actionsic-axis {
+      display: flex;
+      justify-content: space-between;
+      margin-top: .35rem;
+      font-size: .85rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .actionsic-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .actionsic-metrics dt {
+      margin-bottom: .2rem;
+      font-size: .95rem;
+    }
+
+    .actionsic-metrics dd {
+      margin: 0;
+      color: var(--ink);
+      font-size: 1.25rem;
+      font-weight: 650;
+    }
+
+    @media (max-width: 38rem) {
+      .actionsic-pipeline {
+        grid-template-columns: 1fr;
+      }
+
+      .actionsic-pipeline li {
+        padding: 0 0 0 .85rem;
+        border-top: 0;
+        border-left: 2px solid var(--accent);
+      }
+    }
+
+    @media (max-width: 26rem) {
+      .actionsic-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body data-source="projects/actionsic.html">
   <a class="skip" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../index.html"><span aria-hidden="true">द</span> Divyansh</a>
+      <a class="brand" href="../index.html">
+        <span aria-hidden="true">द</span> Divyansh
+      </a>
+
       <div class="header-controls">
         <nav aria-label="Main navigation">
           <a href="../index.html#publications">Publications</a>
@@ -20,35 +146,118 @@
           <a href="../index.html#projects">Projects</a>
           <a href="../index.html#contact">Contact</a>
         </nav>
+
         <a class="cv" href="../cv.pdf">Résumé</a>
-        <button aria-label="Dark mode" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Dark mode"
+          aria-pressed="false"
+          data-theme-toggle
+          hidden
+        >
+          <span aria-hidden="true"></span>
+        </button>
       </div>
     </div>
   </header>
+
   <main id="main" class="wrap">
     <article class="project-article">
       <header>
         <p class="eyebrow">Model compression</p>
         <h1>ActionSIC</h1>
-        <p class="lead">Action-aware post-training quantization for the 7B OpenVLA-OFT policy. At 3.0 bits per weight, the policy achieved 96.2% mean task success across 4,000 LIBERO episodes.</p>
+        <p class="lead">
+          Can a robot policy use fewer bits per weight and still complete
+          manipulation tasks? I tested this with OpenVLA-OFT, a
+          seven-billion-parameter vision–language–action policy.
+        </p>
       </header>
-      <section>
-        <h2>Question</h2>
-        <p>Can a robot policy use fewer bits per weight while retaining its ability to complete manipulation tasks?</p>
+
+      <section aria-labelledby="approach-title">
+        <h2 id="approach-title">From trained weights to robot actions</h2>
+        <p>
+          I developed an action-aware post-training quantization pipeline
+          for OpenVLA-OFT. Starting from the trained policy, I compressed
+          its weights, packaged them in a bit-exact archive, and built a
+          streaming runtime for inference.
+        </p>
+
+        <figure class="actionsic-figure">
+          <figcaption>How the compressed policy runs</figcaption>
+          <ol class="actionsic-pipeline" role="list">
+            <li>
+              <strong>Quantize</strong>
+              <span>
+                Encode the trained policy at an average of 3.0 bits
+                per weight.
+              </span>
+            </li>
+            <li>
+              <strong>Archive</strong>
+              <span>
+                Preserve the quantized weight representation in a
+                bit-exact archive.
+              </span>
+            </li>
+            <li>
+              <strong>Run</strong>
+              <span>
+                Use the streaming inference runtime to execute the
+                compressed policy.
+              </span>
+            </li>
+          </ol>
+        </figure>
       </section>
-      <section>
-        <h2>Approach</h2>
-        <p>I developed a post-training quantization pipeline for OpenVLA-OFT, along with a bit-exact weight archive and a streaming inference runtime.</p>
-      </section>
-      <section>
-        <h2>Results</h2>
-        <p>At 3.0 bits per weight, the policy reached 96.2% mean task success across 4,000 LIBERO episodes without fine-tuning. Peak GPU-reserved memory was 2.92 GiB.</p>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title">How often did the policy succeed?</h2>
+        <p>
+          I evaluated the compressed policy across 4,000 LIBERO episodes
+          without fine-tuning. Task success measures whether the policy
+          completed the requested manipulation.
+        </p>
+
+        <figure class="actionsic-figure">
+          <figcaption>Mean task success on LIBERO</figcaption>
+          <strong class="actionsic-score">96.2%</strong>
+
+          <!-- The bar illustrates the percentage already given in text. -->
+          <div class="actionsic-chart" aria-hidden="true">
+            <div class="actionsic-track">
+              <div class="actionsic-fill"></div>
+            </div>
+            <div class="actionsic-axis">
+              <span>0%</span>
+              <span>50%</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <dl class="actionsic-metrics">
+            <div>
+              <dt>Average weight precision</dt>
+              <dd>3.0 bits per weight</dd>
+            </div>
+            <div>
+              <dt>Peak GPU-reserved memory</dt>
+              <dd>2.92 GiB</dd>
+            </div>
+          </dl>
+        </figure>
       </section>
     </article>
   </main>
+
   <footer class="site-footer">
-    <div class="wrap"><span>Divyansh Pathak</span><a href="../index.html#projects">Back to projects</a></div>
+    <div class="wrap">
+      <span>Divyansh Pathak</span>
+      <a href="../index.html#projects">Back to projects</a>
+    </div>
   </footer>
+
   <script src="../edit.js"></script>
 </body>
 </html>
