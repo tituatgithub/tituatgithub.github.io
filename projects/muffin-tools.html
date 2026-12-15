@@ -3,16 +3,129 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A browser-based toolbox for data conversion, notebook cleanup, visualization, and PDF editing. Files are processed locally.">
+  <meta name="description" content="Muffin Tools is a browser-based toolbox for data conversion, notebook cleanup, visualization, and PDF editing. Try a local CSV-to-JSON example.">
   <title>Muffin Tools — Divyansh Pathak</title>
   <link rel="stylesheet" href="../style.css">
   <script src="../theme.js"></script>
+
+  <style>
+    .muffin-figure {
+      margin: 1.4rem 0 0;
+      padding: clamp(1rem, 3vw, 1.5rem);
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: color-mix(in srgb, var(--accent) 5%, var(--paper));
+    }
+
+    .muffin-figure figcaption {
+      margin-bottom: 1rem;
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .muffin-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .muffin-label {
+      display: block;
+      margin-bottom: .4rem;
+      color: var(--accent);
+      font: 600 .875rem/1.5 ui-monospace, monospace;
+    }
+
+    .muffin-editor,
+    .muffin-output {
+      box-sizing: border-box;
+      width: 100%;
+      height: 12rem;
+      margin: 0;
+      padding: .85rem;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: .5rem;
+      background: var(--paper);
+      color: var(--ink);
+      font: .93rem/1.6 ui-monospace, monospace;
+      tab-size: 2;
+    }
+
+    .muffin-editor {
+      resize: vertical;
+    }
+
+    .muffin-editor:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .muffin-hint {
+      margin-top: .65rem;
+      font-size: .9rem;
+    }
+
+    /* Each slip represents the same small area of a sample document. */
+    .muffin-slip {
+      padding: 1rem;
+      border-radius: .4rem;
+      border-left: .3rem solid #ac854e;
+      background: #f3e6cd;
+      color: #33291d;
+      font: 1rem/1.6 Georgia, serif;
+    }
+
+    .muffin-slip small {
+      display: block;
+      margin-bottom: .4rem;
+      color: #64533b;
+      font: .8rem/1.4 ui-monospace, monospace;
+    }
+
+    .muffin-tools-list {
+      margin: 1rem 0 0;
+    }
+
+    .muffin-tools-list > div {
+      display: grid;
+      grid-template-columns: minmax(7rem, 1fr) 3fr;
+      gap: .3rem 1rem;
+      padding: .75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .muffin-tools-list dt {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .muffin-tools-list dd {
+      margin: 0;
+    }
+
+    @media (max-width: 38rem) {
+      .muffin-pair,
+      .muffin-tools-list > div {
+        grid-template-columns: 1fr;
+      }
+
+      .muffin-editor {
+        height: 7rem;
+      }
+    }
+  </style>
 </head>
+
 <body data-source="projects/muffin-tools.html">
   <a class="skip" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../index.html"><span aria-hidden="true">द</span> Divyansh</a>
+      <a class="brand" href="../index.html">
+        <span aria-hidden="true">द</span> Divyansh
+      </a>
+
       <div class="header-controls">
         <nav aria-label="Main navigation">
           <a href="../index.html#publications">Publications</a>
@@ -20,36 +133,216 @@
           <a href="../index.html#projects">Projects</a>
           <a href="../index.html#contact">Contact</a>
         </nav>
+
         <a class="cv" href="../cv.pdf">Résumé</a>
-        <button aria-label="Dark mode" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+        <button
+          aria-label="Dark mode"
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-pressed="false"
+          hidden
+        ><span aria-hidden="true"></span></button>
       </div>
     </div>
   </header>
+
   <main id="main" class="wrap">
     <article class="project-article">
       <header>
         <p class="eyebrow">Browser-based data tools</p>
         <h1>Muffin Tools</h1>
-        <p class="lead">A browser-based toolbox for data conversion, notebook cleanup, visualization, and PDF editing. Files are processed locally.</p>
+        <p class="lead">
+          I built Muffin Tools for everyday jobs like converting a spreadsheet,
+          cleaning a Jupyter notebook, or fixing text in a PDF. You open the
+          tool, choose a file, and process it locally in your browser.
+        </p>
+        <p class="links">
+          <a href="https://muffin-tools.pages.dev/">Open Muffin Tools</a>
+        </p>
       </header>
-      <section>
-        <h2>Question</h2>
-        <p>How can common file and data tasks run entirely in the browser?</p>
+
+      <section aria-labelledby="conversion-title">
+        <h2 id="conversion-title">From a table to JSON</h2>
+        <p>
+          In a CSV file, the first row names the columns. To turn that table
+          into JSON records, the converter pairs each value with its column
+          name. Try renaming a column below and watch the keys change in
+          every record.
+        </p>
+
+        <figure class="muffin-figure">
+          <figcaption>Try a small conversion in your browser</figcaption>
+
+          <div class="muffin-pair">
+            <div>
+              <label class="muffin-label" for="muffin-csv">CSV input</label>
+              <textarea
+                id="muffin-csv"
+                class="muffin-editor"
+                spellcheck="false"
+                aria-describedby="muffin-format"
+              >tool,format
+DocPatch,PDF
+PDF Studio,PDF</textarea>
+            </div>
+
+            <div>
+              <span class="muffin-label" id="muffin-json-label">JSON output</span>
+              <pre
+                id="muffin-json"
+                class="muffin-output"
+                aria-labelledby="muffin-json-label"
+                tabindex="0"
+              >[
+  {
+    "tool": "DocPatch",
+    "format": "PDF"
+  },
+  {
+    "tool": "PDF Studio",
+    "format": "PDF"
+  }
+]</pre>
+            </div>
+          </div>
+
+          <p id="muffin-format" class="muffin-hint">
+            This example accepts simple comma-separated values with one record
+            per line. All values are kept as text.
+          </p>
+          <p id="muffin-status" class="muffin-hint" role="status"></p>
+          <noscript>Enable JavaScript to update the example as you type.</noscript>
+        </figure>
       </section>
-      <section>
-        <h2>Approach</h2>
-        <p>I built and maintain tools for CSV, JSON, Excel, image, and PDF conversion, as well as notebook cleanup and data visualization. DocPatch samples the surrounding background when editing text in PDFs and images. PDF Studio supports filling, signing, and cropping PDFs.</p>
+
+      <section aria-labelledby="docpatch-title">
+        <h2 id="docpatch-title">How DocPatch handles the background</h2>
+        <p>
+          A white patch stands out on a cream-colored document. DocPatch
+          samples the background around the text being edited, so the
+          replacement can blend into the surrounding page. It works with
+          PDFs and images.
+        </p>
+
+        <figure class="muffin-figure">
+          <figcaption>Illustration of a text correction on tinted paper</figcaption>
+
+          <div class="muffin-pair">
+            <div>
+              <span class="muffin-label">Before</span>
+              <div class="muffin-slip">
+                <small>Workshop schedule</small>
+                Venue: Room <strong>203</strong>
+              </div>
+            </div>
+
+            <div>
+              <span class="muffin-label">After</span>
+              <div class="muffin-slip">
+                <small>Workshop schedule</small>
+                Venue: Room <strong>208</strong>
+              </div>
+            </div>
+          </div>
+        </figure>
       </section>
-      <section>
-        <h2>Results</h2>
-        <p>The tools are deployed on Cloudflare Pages. File processing runs in the browser and requires no account.</p>
-        <p class="links"><a href="https://muffin-tools.pages.dev/">Visit Muffin Tools</a></p>
+
+      <section aria-labelledby="toolbox-title">
+        <h2 id="toolbox-title">Inside the toolbox</h2>
+
+        <dl class="muffin-tools-list">
+          <div>
+            <dt>Data tools</dt>
+            <dd>Convert between CSV, JSON, and Excel formats and visualize data.</dd>
+          </div>
+          <div>
+            <dt>Notebooks</dt>
+            <dd>Clean Jupyter notebooks before sharing them.</dd>
+          </div>
+          <div>
+            <dt>Images and PDFs</dt>
+            <dd>Convert files and use DocPatch for targeted text corrections.</dd>
+          </div>
+          <div>
+            <dt>PDF Studio</dt>
+            <dd>Fill, sign, and crop PDF documents in the browser.</dd>
+          </div>
+        </dl>
+
+        <p>
+          I maintain the toolbox and deploy it on Cloudflare Pages. The site
+          delivers the application, and the browser handles the files.
+          You can use the tools without creating an account.
+        </p>
       </section>
     </article>
   </main>
+
   <footer class="site-footer">
-    <div class="wrap"><span>Divyansh Pathak</span><a href="../index.html#projects">Back to projects</a></div>
+    <div class="wrap">
+      <span>Divyansh Pathak</span>
+      <a href="../index.html#projects">Back to projects</a>
+    </div>
   </footer>
+
+  <script>
+    (() => {
+      const input = document.getElementById("muffin-csv");
+      const output = document.getElementById("muffin-json");
+      const status = document.getElementById("muffin-status");
+
+      function showMessage(message) {
+        output.textContent = "";
+        status.textContent = message;
+      }
+
+      function updateExample() {
+        const text = input.value.trim();
+
+        if (!text) {
+          showMessage("Enter a header row and a data row to see the JSON.");
+          return;
+        }
+
+        if (text.includes('"')) {
+          showMessage("For this small demo, use unquoted fields without embedded commas.");
+          return;
+        }
+
+        const lines = text.split(/\r?\n/).filter(line => line.trim() !== "");
+        const headers = lines[0].split(",").map(field => field.trim());
+
+        if (headers.includes("") || new Set(headers).size !== headers.length) {
+          showMessage("Give each column a unique, nonempty name.");
+          return;
+        }
+
+        const records = [];
+
+        for (let i = 1; i < lines.length; i++) {
+          const values = lines[i].split(",").map(field => field.trim());
+
+          if (values.length !== headers.length) {
+            showMessage(
+              `Data row ${i} has ${values.length} fields. The header has ${headers.length}.`
+            );
+            return;
+          }
+
+          records.push(
+            Object.fromEntries(headers.map((header, index) => [header, values[index]]))
+          );
+        }
+
+        output.textContent = JSON.stringify(records, null, 2);
+        status.textContent = records.length ? "" : "Add a data row below the header.";
+      }
+
+      input.addEventListener("input", updateExample);
+      updateExample();
+    })();
+  </script>
   <script src="../edit.js"></script>
 </body>
 </html>
