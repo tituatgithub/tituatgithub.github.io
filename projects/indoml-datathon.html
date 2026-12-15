@@ -3,16 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An AI tutor response classifier that reached 0.70 macro F1 and 0.87 accuracy on the Track 1 test set.">
+  <meta name="description" content="Evaluating AI tutor responses with DeBERTa-v3-base at the IndoML Datathon 2025. The Track 1 system achieved 0.70 macro F1 and 0.87 accuracy on 1,214 test examples.">
   <title>IndoML Datathon 2025 — Divyansh Pathak</title>
   <link rel="stylesheet" href="../style.css">
   <script src="../theme.js"></script>
+
+  <style>
+    .indoml-figure {
+      margin: 1.4rem 0 0;
+      padding: clamp(1rem, 4vw, 1.75rem);
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: color-mix(in srgb, var(--accent) 5%, var(--paper));
+    }
+
+    .indoml-figure figcaption {
+      margin-bottom: 1.2rem;
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .indoml-bars {
+      margin: 0;
+    }
+
+    .indoml-bars > div + div {
+      margin-top: 1.1rem;
+    }
+
+    .indoml-bars dt {
+      margin-bottom: .35rem;
+      font-size: .95rem;
+    }
+
+    .indoml-bars dd {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 4ch;
+      align-items: center;
+      gap: .8rem;
+      margin: 0;
+    }
+
+    .indoml-bars meter {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      height: .85rem;
+      overflow: hidden;
+      border: 0;
+      border-radius: 1rem;
+      background: var(--line);
+      appearance: none;
+    }
+
+    .indoml-bars meter::-webkit-meter-bar {
+      height: 100%;
+      border: 0;
+      border-radius: inherit;
+      background: var(--line);
+    }
+
+    .indoml-bars meter::-webkit-meter-optimum-value {
+      border-radius: inherit;
+      background: var(--bar-color);
+    }
+
+    .indoml-bars meter::-moz-meter-bar {
+      border-radius: inherit;
+      background: var(--bar-color);
+    }
+
+    .indoml-before {
+      --bar-color: var(--body);
+    }
+
+    .indoml-after {
+      --bar-color: var(--accent);
+    }
+
+    .indoml-value {
+      color: var(--ink);
+      font-weight: 700;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .indoml-note {
+      margin: 1.15rem 0 0;
+      padding-top: .85rem;
+      border-top: 1px solid var(--line);
+      font-size: .95rem;
+    }
+
+    .indoml-scores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+      gap: 1.4rem;
+      margin: 1.4rem 0;
+    }
+
+    .indoml-scores > div {
+      padding-left: 1rem;
+      border-left: 2px solid var(--accent);
+    }
+
+    .indoml-scores dt {
+      font-weight: 600;
+    }
+
+    .indoml-scores dd {
+      margin: .25rem 0 0;
+      color: var(--ink);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -.045em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
 </head>
+
 <body data-source="projects/indoml-datathon.html">
   <a class="skip" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../index.html"><span aria-hidden="true">द</span> Divyansh</a>
+      <a class="brand" href="../index.html">
+        <span aria-hidden="true">द</span> Divyansh
+      </a>
+
       <div class="header-controls">
         <nav aria-label="Main navigation">
           <a href="../index.html#publications">Publications</a>
@@ -20,35 +139,130 @@
           <a href="../index.html#projects">Projects</a>
           <a href="../index.html#contact">Contact</a>
         </nav>
+
         <a class="cv" href="../cv.pdf">Résumé</a>
-        <button aria-label="Dark mode" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Dark mode"
+          aria-pressed="false"
+          data-theme-toggle
+          hidden
+        ><span aria-hidden="true"></span></button>
       </div>
     </div>
   </header>
+
   <main id="main" class="wrap">
     <article class="project-article">
       <header>
         <p class="eyebrow">Natural language processing</p>
         <h1>IndoML Datathon 2025</h1>
-        <p class="lead">An AI tutor response classifier that reached 0.70 macro F1 and 0.87 accuracy on the Track 1 test set.</p>
+        <p class="lead">
+          I trained a classifier to identify mistakes in AI tutor responses.
+          One question shaped the project: how reliably could the model
+          recognize an error category it rarely saw during training?
+        </p>
       </header>
-      <section>
-        <h2>Question</h2>
-        <p>Can a classifier identify mistakes in AI tutor responses, including less common categories of error?</p>
+
+      <section aria-labelledby="approach-title">
+        <h2 id="approach-title">Training the classifier</h2>
+        <p>
+          I fine-tuned DeBERTa-v3-base on MRBench V2 using five-fold
+          cross-validation. For the underrepresented TSE class, I used
+          semantics-preserving data augmentation to give the classifier
+          more examples while retaining their meaning and label.
+        </p>
       </section>
-      <section>
-        <h2>Approach</h2>
-        <p>I fine-tuned DeBERTa-v3-base on MRBench V2 using five-fold cross-validation. I used semantics-preserving data augmentation for the minority class and experimented with class weights and thresholds for Track 2.</p>
+
+      <section aria-labelledby="recall-title">
+        <h2 id="recall-title">Catching more minority-class errors</h2>
+        <p>
+          For this comparison, I tracked recall: among the examples labeled
+          TSE, what fraction did the classifier correctly identify as TSE?
+          That measure makes missed cases visible even when the class is rare.
+        </p>
+
+        <figure class="indoml-figure">
+          <figcaption>Recall for the minority TSE class</figcaption>
+
+          <dl class="indoml-bars">
+            <div>
+              <dt>Before augmentation</dt>
+              <dd>
+                <meter
+                  class="indoml-before"
+                  min="0" max="100" value="43"
+                  aria-hidden="true"
+                >43%</meter>
+                <span class="indoml-value">43%</span>
+              </dd>
+            </div>
+            <div>
+              <dt>After augmentation</dt>
+              <dd>
+                <meter
+                  class="indoml-after"
+                  min="0" max="100" value="76"
+                  aria-hidden="true"
+                >76%</meter>
+                <span class="indoml-value">76%</span>
+              </dd>
+            </div>
+          </dl>
+
+          <p class="indoml-note">
+            Recall improved by <strong>33 percentage points</strong>.
+            After augmentation, the classifier identified about three
+            quarters of the TSE examples.
+          </p>
+        </figure>
       </section>
-      <section>
-        <h2>Results</h2>
-        <p>The Track 1 system reached 0.70 macro F1 and 0.87 accuracy on 1,214 test examples, earning top performer recognition in the test phase. Recall for the minority TSE class rose from 0.43 to 0.76.</p>
+
+      <section aria-labelledby="track-one-title">
+        <h2 id="track-one-title">Track 1 test results</h2>
+        <p>
+          The system earned top performer recognition in the Track 1 test
+          phase. Evaluation covered <strong>1,214 test examples</strong>.
+        </p>
+
+        <dl class="indoml-scores">
+          <div>
+            <dt>Macro F1</dt>
+            <dd>0.70</dd>
+          </div>
+          <div>
+            <dt>Accuracy</dt>
+            <dd>87%</dd>
+          </div>
+        </dl>
+
+        <p>
+          Accuracy counts every response equally. Macro F1 calculates an
+          F1 score for each class and gives each class equal weight in the
+          average, so the rarer categories also contribute to the overall
+          assessment.
+        </p>
+      </section>
+
+      <section aria-labelledby="track-two-title">
+        <h2 id="track-two-title">Track 2</h2>
+        <p>
+          I experimented with class weighting and decision thresholds.
+          The system scored <strong>0.48 macro F1</strong>, compared with
+          the highest Track 2 score of 0.60.
+        </p>
       </section>
     </article>
   </main>
+
   <footer class="site-footer">
-    <div class="wrap"><span>Divyansh Pathak</span><a href="../index.html#projects">Back to projects</a></div>
+    <div class="wrap">
+      <span>Divyansh Pathak</span>
+      <a href="../index.html#projects">Back to projects</a>
+    </div>
   </footer>
+
   <script src="../edit.js"></script>
 </body>
 </html>
