@@ -3,16 +3,72 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I’m studying whether robot policies can follow instructions across Indian languages. My initial LIBERO Spatial experiments compare English, Hindi, and Hinglish in OpenVLA-OFT. The ongoing work extends the evaluation across Indian languages and includes π₀.₅.">
+  <meta name="description" content="Ongoing research on robot instruction following across Indian languages, beginning with OpenVLA-OFT on LIBERO Spatial and extending to π₀.₅.">
   <title>Multilinguality in vision–language–action models — Divyansh Pathak</title>
   <link rel="stylesheet" href="../style.css">
   <script src="../theme.js"></script>
+
+  <style>
+    .vla-example {
+      margin: 1.3rem 0 0;
+      padding: clamp(1rem, 4vw, 1.6rem);
+      border: 1px solid var(--line);
+      border-radius: .85rem;
+      background: color-mix(in srgb, var(--accent) 5%, var(--paper));
+    }
+
+    .vla-example figcaption {
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .vla-scene {
+      display: block;
+      width: min(100%, 23rem);
+      height: auto;
+      margin: .8rem auto;
+      color: var(--ink);
+    }
+
+    .vla-prompts {
+      margin: 0;
+    }
+
+    .vla-prompts > div {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: .25rem 1rem;
+      padding: .7rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .vla-prompts dt {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .vla-prompts dd {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 32rem) {
+      .vla-prompts > div {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body data-source="projects/multilingual-vla.html">
   <a class="skip" href="#main">Skip to content</a>
+
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="../index.html"><span aria-hidden="true">द</span> Divyansh</a>
+      <a class="brand" href="../index.html">
+        <span aria-hidden="true">द</span> Divyansh
+      </a>
+
       <div class="header-controls">
         <nav aria-label="Main navigation">
           <a href="../index.html#publications">Publications</a>
@@ -20,35 +76,112 @@
           <a href="../index.html#projects">Projects</a>
           <a href="../index.html#contact">Contact</a>
         </nav>
+
         <a class="cv" href="../cv.pdf">Résumé</a>
-        <button aria-label="Dark mode" class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden><span aria-hidden="true"></span></button>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Dark mode"
+          aria-pressed="false"
+          data-theme-toggle
+          hidden
+        ><span aria-hidden="true"></span></button>
       </div>
     </div>
   </header>
+
   <main id="main" class="wrap">
     <article class="project-article">
       <header>
         <p class="eyebrow">Ongoing research</p>
         <h1>Multilinguality in vision–language–action models</h1>
-        <p class="lead">I’m studying whether robot policies can follow instructions across Indian languages. My initial LIBERO Spatial experiments compare English, Hindi, and Hinglish in OpenVLA-OFT. The ongoing work extends the evaluation across Indian languages and includes π₀.₅.</p>
+        <p class="lead">
+          If a robot can follow an instruction in English, can it carry out
+          the same task when someone asks in an Indian language?
+        </p>
       </header>
-      <section>
-        <h2>Question</h2>
-        <p>Can policies trained predominantly on English instructions generalize to equivalent instructions expressed in Indian languages?</p>
+
+      <section aria-labelledby="approach-title">
+        <h2 id="approach-title">How I test this</h2>
+        <p>
+          I started with OpenVLA-OFT on LIBERO Spatial. The initial evaluation
+          compares English, Hindi, and Hindi–English code-mixed instructions
+          on the same manipulation tasks. I measure how often the policy
+          completes each task under each language condition.
+        </p>
+
+        <figure class="vla-example">
+          <figcaption>One task, three ways to ask</figcaption>
+
+          <svg
+            class="vla-scene"
+            viewBox="0 0 360 94"
+            role="img"
+            aria-labelledby="vla-scene-title"
+          >
+            <title id="vla-scene-title">
+              Illustration of a black bowl being moved onto a plate
+            </title>
+
+            <!-- Starting object -->
+            <g stroke="currentColor" stroke-width="2">
+              <path d="M22 49 Q28 77 60 77 Q92 77 98 49 Z" fill="#292934"/>
+              <ellipse cx="60" cy="49" rx="38" ry="7" fill="#454552"/>
+            </g>
+
+            <!-- Direction of the requested movement -->
+            <g fill="none" stroke="var(--accent)" stroke-width="3"
+               stroke-linecap="round" stroke-linejoin="round">
+              <path d="M116 54 Q164 15 214 49" stroke-dasharray="5 6"/>
+              <path d="M204 48 L215 50 L212 39"/>
+            </g>
+
+            <!-- Goal arrangement -->
+            <g stroke="currentColor" stroke-width="2">
+              <ellipse cx="283" cy="70" rx="60" ry="12" fill="var(--paper)"/>
+              <ellipse cx="283" cy="69" rx="46" ry="7"
+                       fill="none" opacity=".45"/>
+              <path d="M248 44 Q254 70 283 70 Q312 70 318 44 Z"
+                    fill="#292934"/>
+              <ellipse cx="283" cy="44" rx="35" ry="6" fill="#454552"/>
+            </g>
+          </svg>
+
+          <dl class="vla-prompts">
+            <div>
+              <dt>English</dt>
+              <dd>Pick up the black bowl and place it on the plate.</dd>
+            </div>
+            <div>
+              <dt>Hindi</dt>
+              <dd lang="hi">काली कटोरी उठाओ और उसे प्लेट पर रख दो।</dd>
+            </div>
+            <div>
+              <dt>Hinglish</dt>
+              <dd lang="hi"><span lang="en">Black bowl</span> उठाओ और उसे <span lang="en">plate</span> पर रख दो।</dd>
+            </div>
+          </dl>
+        </figure>
       </section>
-      <section>
-        <h2>Approach</h2>
-        <p>I started with OpenVLA-OFT on LIBERO Spatial, comparing English, Hindi, and Hindi–English code-mixed instructions. This setup lets me compare language variants on the same manipulation tasks.</p>
-      </section>
-      <section>
-        <h2>What’s next</h2>
-        <p>I’m extending the benchmark to more Indian languages and studying generalization across architectures, including π₀.₅. The broader multilingual evaluation is ongoing.</p>
+
+      <section aria-labelledby="direction-title">
+        <h2 id="direction-title">Research direction</h2>
+        <p>
+          I’m extending the evaluation to more Indian languages. The next
+          question is whether patterns observed in OpenVLA-OFT also appear
+          in other vision–language–action models, including π₀.₅.
+        </p>
       </section>
     </article>
   </main>
+
   <footer class="site-footer">
-    <div class="wrap"><span>Divyansh Pathak</span><a href="../index.html#research">Back to research</a></div>
+    <div class="wrap">
+      <span>Divyansh Pathak</span>
+      <a href="../index.html#research">Back to research</a>
+    </div>
   </footer>
+
   <script src="../edit.js"></script>
 </body>
 </html>
