@@ -28,6 +28,7 @@
   <main id="main">
     <section class="hero" aria-labelledby="name">
       <div class="wrap">
+        <div class="portrait" hidden><img src="./assets/profile.webp" width="300" height="400" alt="Divyansh Pathak"></div>
         <p class="eyebrow">RPEI Lab &nbsp; / &nbsp; IISER Bhopal</p>
         <h1 id="name">Divyansh Pathak<span></span></h1>
         <p class="lead">I’m a master’s student at IISER Bhopal, working on multilingual language models, cross-lingual knowledge consistency, and language understanding in Vision-Language-Action models, with a focus on Indian languages.</p>
@@ -40,6 +41,14 @@
           <a href="https://github.com/tituatgithub">GitHub</a>
           <a href="https://www.linkedin.com/in/divyansh-p-83a513332/">LinkedIn</a>
         </div>
+      </div>
+      <div class="scene">
+        <img src="./day.webp" width="1942" height="809" alt="">
+        <img class="night" src="./night.webp" width="1942" height="809" alt="">
+        <button class="spot lamp" type="button" aria-label="Dark mode" title="Switch day and night" data-theme-toggle aria-pressed="false" hidden></button>
+        <button class="spot cat" type="button" aria-label="Pet the cat" title="Pet the cat" hidden>
+          <span aria-hidden="true">♥</span>
+        </button>
       </div>
     </section>
     <section class="section wrap" id="publications" aria-labelledby="publication-title">
@@ -125,6 +134,7 @@
   <footer class="site-footer">
     <div class="wrap"><span>Divyansh Pathak</span><a href="#top">Back to top</a></div>
   </footer>
+  <script src="./hero.js"></script>
   <script src="./edit.js"></script>
 </body>
 </html>
