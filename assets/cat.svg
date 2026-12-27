@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Cat head -->
+
+  <g id="head"
+     fill="currentColor"
+     stroke="#ffb769"
+     stroke-width="2">
+
+    <path d="
+      M33 55
+      L32 31
+      Q33 26 50 42
+      Q60 39 70 42
+      Q88 25 88 31
+      L87 54
+      Q103 86 60 87
+      Q17 86 33 55Z
+    "/>
+
+    <!-- Ears -->
+
+    <path fill="#ac6868"
+          stroke="none"
+          d="
+            M36 37L45 45L36 50Z
+            M84 37L75 45L84 50Z
+          "/>
+
+    <!-- Eyes and nose -->
+
+    <path fill="none"
+          stroke="#ffda91"
+          stroke-width="3"
+          stroke-linecap="round"
+          d="
+            M43 63Q48 69 53 63
+            M67 63Q72 69 77 63
+            M58 71L60 73L62 71
+          "/>
+
+    <!-- Whiskers -->
+
+    <path d="
+      M40 71l-18 -3
+      M40 75l-17 4
+      M80 71l18 -3
+      M80 75l17 4
+    "/>
+
+  </g>
+
+  <!-- Raised paw -->
+
+  <path id="paw"
+        d="
+          M84 105
+          Q78 93 86 72
+          Q98 59 102 75
+          Q101 91 84 105
+        "
+        fill="currentColor"
+        stroke="#ffb769"
+        stroke-width="2"/>
+
+</svg>
