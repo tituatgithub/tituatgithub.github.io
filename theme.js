@@ -7,7 +7,7 @@
   try {
     preferredTheme = localStorage.getItem(storageKey);
   } catch {
-    // The theme can still be set for this page when storage is unavailable.
+    // Theme still works when storage is unavailable.
   }
 
   function currentTheme() {
@@ -20,24 +20,34 @@
   function applyTheme() {
     const theme = currentTheme();
     root.dataset.theme = theme;
-    document.querySelector("[data-theme-toggle]")?.setAttribute("aria-pressed", String(theme === "dark"));
+
+    document.querySelectorAll("[data-theme-toggle]").forEach(button => {
+      button.setAttribute("aria-pressed", String(theme === "dark"));
+    });
   }
 
   applyTheme();
+
   document.addEventListener("DOMContentLoaded", () => {
-    const button = document.querySelector("[data-theme-toggle]");
-    if (!button) return;
     applyTheme();
-    button.hidden = false;
-    button.addEventListener("click", () => {
-      preferredTheme = currentTheme() === "dark" ? "light" : "dark";
-      try {
-        localStorage.setItem(storageKey, preferredTheme);
-      } catch {
-        // Apply the choice even when storage is unavailable.
-      }
-      applyTheme();
+
+    document.querySelectorAll("[data-theme-toggle]").forEach(button => {
+      button.hidden = false;
+      button.addEventListener("click", toggleTheme);
     });
+
     systemTheme.addEventListener("change", applyTheme);
   });
+
+  function toggleTheme() {
+    preferredTheme = currentTheme() === "dark" ? "light" : "dark";
+
+    try {
+      localStorage.setItem(storageKey, preferredTheme);
+    } catch {
+      // Apply the choice even when storage is unavailable.
+    }
+
+    applyTheme();
+  }
 })();
