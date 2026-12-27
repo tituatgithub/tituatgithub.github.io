@@ -197,6 +197,22 @@
 
   cat.hidden = false;
 
+  // Prevent accidental selection while petting.
+  
+  cat.addEventListener("mousedown", event => {
+    if (event.button === 0 && event.detail > 1) {
+      event.preventDefault();
+    }
+  });
+  
+  cat.addEventListener("selectstart", event => {
+    event.preventDefault();
+  });
+  
+  cat.addEventListener("dragstart", event => {
+    event.preventDefault();
+  });
+
   let count = 0;
 
   let resetTimer;
