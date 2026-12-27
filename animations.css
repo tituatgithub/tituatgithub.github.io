@@ -1,0 +1,868 @@
+/* ==========================================
+   DIVYANSH PATHAK
+   PORTFOLIO ANIMATIONS
+========================================== */
+
+/* PAGE TRANSITIONS */
+
+@view-transition {
+  navigation: auto;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 9rem;
+}
+
+/* ==========================================
+   FLOATING NAVIGATION
+========================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  transition:
+    background .3s ease,
+    box-shadow .3s ease;
+}
+
+.site-header.floating {
+  background: color-mix(
+    in srgb,
+    var(--paper) 91%,
+    transparent
+  );
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  box-shadow: 0 3px 20px #20133917;
+}
+
+.progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background: var(--accent);
+
+  transform-origin: left;
+  transform: scaleX(0);
+
+  pointer-events: none;
+}
+
+nav a {
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+
+  position: absolute;
+  inset: auto 0 -4px;
+
+  height: 2px;
+
+  background: var(--accent);
+
+  transform: scaleX(0);
+
+  transition: transform .25s ease;
+}
+
+nav a[aria-current]::after,
+nav a:hover::after {
+  transform: scaleX(1);
+}
+
+nav a:hover {
+  text-decoration: none;
+}
+
+.skip:focus {
+  z-index: 9;
+}
+
+/* ==========================================
+   RECTANGULAR PROFILE PHOTOGRAPH
+========================================== */
+
+.hero .wrap > .portrait {
+  width: 116px;
+  height: 136px;
+
+  border-radius: 14px;
+
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
+}
+
+.portrait img {
+  width: 220%;
+
+  transform: translate(-23%,-66%);
+}
+
+.portrait:hover {
+  transform: translateY(-4px) rotate(-2deg);
+
+  box-shadow:
+    0 12px 25px #24153b25;
+}
+
+/* ==========================================
+   ENGLISH AND HINDI NAME
+========================================== */
+
+.nameSwap {
+  display: grid;
+
+  border: 0;
+  padding: 0;
+
+  font: inherit;
+  letter-spacing: inherit;
+
+  cursor: pointer;
+
+  background: none;
+  text-align: left;
+}
+
+.nameSwap span {
+  grid-area: 1 / 1;
+
+  color: var(--ink);
+
+  transition:
+    opacity .32s ease,
+    transform .32s ease;
+}
+
+.nameSwap [lang],
+.nameSwap.hindi span:first-child {
+  opacity: 0;
+
+  transform: translateY(6px);
+}
+
+.nameSwap.hindi [lang] {
+  opacity: 1;
+
+  transform: none;
+}
+
+.nameSwap [lang] {
+  letter-spacing: 0;
+}
+
+/* ==========================================
+   ACADEMIC PROFILE BAR
+========================================== */
+
+.hero .profiles {
+  gap: .6rem 1rem;
+
+  border-block: 1px solid var(--line);
+
+  padding-block: .6rem;
+
+  max-width: min(44vw,34rem);
+}
+
+.profiles a {
+  border: 0;
+
+  transition:
+    transform .2s ease,
+    color .2s ease;
+}
+
+.profiles a:hover {
+  transform: translateY(-2px);
+}
+
+.profiles a::after {
+  content: " ↗︎";
+
+  color: var(--accent);
+}
+
+.hero .wrap > .lead {
+  width: min(41vw,32rem);
+}
+
+/* ==========================================
+   BUTTON INTERACTIONS
+========================================== */
+
+.actions a,
+.cv,
+.theme-toggle {
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    background .22s ease;
+}
+
+.actions a:hover,
+.cv:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 6px 16px #24153b18;
+}
+
+.theme-toggle:hover {
+  transform: rotate(15deg);
+}
+
+.actions a:active,
+.cv:active {
+  transform: translateY(0);
+}
+
+/* ==========================================
+   INTERACTIVE BACKGROUND
+========================================== */
+
+.scene i,
+.kitty {
+  position: absolute;
+
+  pointer-events: none;
+
+  font-style: normal;
+}
+
+/* ==========================================
+   CAT ANIMATION
+========================================== */
+
+.scene .water {
+  clip-path: polygon(
+    59% 55%,
+    62.7% 55%,
+    62.7% 62%,
+    62% 63%,
+    59.5% 63%,
+    59% 62%
+  );
+
+  transform: translateX(5%);
+}
+
+.kitty {
+  left: 62.72%;
+  top: 51.92%;
+
+  width: 6.18%;
+  height: 14.83%;
+
+  color: #211823;
+}
+
+[data-theme=dark] .kitty {
+  color: #0d0922;
+}
+
+.head {
+  transform-origin: 60px 78px;
+
+  transition: transform .28s ease;
+}
+
+.cat {
+  width: 7%;
+  height: 23%;
+
+  top: 65%;
+
+  border-radius: 48% 48% 38% 38%;
+
+  cursor: url("./assets/paw.svg") 16 16, pointer;
+}
+
+.cat span {
+  bottom: 100%;
+
+  line-height: 1;
+
+  pointer-events: none;
+
+  transition: none;
+
+  color: #ff4b69;
+
+  text-shadow:
+    0 1px 3px #4b163b,
+    0 0 6px #fff9;
+}
+
+.cat:active {
+  transform: translate(-50%,-46%);
+}
+
+/* ==========================================
+   INTERACTIVE DESK OBJECTS
+========================================== */
+
+.object {
+  position: absolute;
+
+  z-index: 1;
+
+  background: none;
+
+  padding: 0;
+  border: 0;
+
+  cursor: pointer;
+
+  border-radius: 5px;
+
+  transition: box-shadow .25s ease;
+}
+
+/* BOOKS */
+
+.upper,
+.lower {
+  right: 0;
+
+  width: 8.5%;
+  height: 4%;
+}
+
+.upper {
+  bottom: 20%;
+}
+
+.lower {
+  top: 80%;
+}
+
+/* COFFEE MUG */
+
+.mug {
+  left: 75%;
+  top: 69%;
+
+  width: 4%;
+  height: 9%;
+}
+
+/* LAPTOP */
+
+.laptop {
+  left: 81%;
+  top: 59%;
+
+  width: 9%;
+  height: 17%;
+}
+
+.object:is(:hover,:focus-visible) {
+  box-shadow:
+    0 0 12px #ffcf75,
+    inset 0 0 12px #ffcf7588;
+}
+
+.object:is(:hover,:focus-visible)::after {
+  content: attr(aria-label);
+
+  position: absolute;
+
+  right: 0;
+  bottom: 110%;
+
+  white-space: nowrap;
+
+  background: var(--ink);
+  color: var(--paper);
+
+  font: 600 13px system-ui;
+
+  padding: 6px 10px;
+
+  border-radius: 5px;
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   COFFEE STEAM
+========================================== */
+
+.steam {
+  left: 76%;
+  top: 62%;
+
+  color: white;
+
+  font-size: 2vw;
+
+  animation: steam 3s infinite;
+}
+
+@keyframes steam {
+  from {
+    opacity: 0;
+    transform: rotate(90deg);
+  }
+
+  45% {
+    opacity: .85;
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(5px,-24px) rotate(90deg);
+  }
+}
+
+.scene:has(.mug:hover) .steam {
+  animation-duration: 1.5s;
+}
+
+/* ==========================================
+   STARS AND FIREFLIES
+========================================== */
+
+.star,
+.fly {
+  display: none;
+
+  background: white;
+
+  width: 3px;
+  height: 3px;
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 7px 2px #ccbfff;
+
+  animation: shine 3s infinite alternate;
+}
+
+[data-theme=dark] :is(.star,.fly) {
+  display: block;
+}
+
+.fly {
+  box-shadow:
+    0 0 9px 3px #ffcb37;
+
+  animation: drift 4s infinite alternate;
+}
+
+@keyframes shine {
+  from {
+    opacity: .1;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  from {
+    opacity: .1;
+  }
+
+  to {
+    transform: translate(13px,-22px);
+  }
+}
+
+/* ==========================================
+   SHOOTING METEORS
+========================================== */
+
+.meteor {
+  --length: clamp(54px,9vw,150px);
+
+  width: var(--length);
+  height: 3px;
+
+  margin-left: calc(-1 * var(--length));
+
+  transform-origin: right;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e35410,
+    #fff6b0
+  );
+
+  color: #ed6409;
+
+  filter: drop-shadow(0 0 4px currentColor);
+
+  transition: color .6s;
+
+  border-radius: 100px;
+}
+
+/* NIGHT METEOR */
+
+[data-theme=dark] .meteor {
+  color: #ad83ff;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #9562ff,
+    #78eeff,
+    white
+  );
+}
+
+/* METEOR HEAD */
+
+.meteor::after {
+  content: "";
+
+  position: absolute;
+
+  right: -3px;
+  top: -2px;
+
+  width: 7px;
+  height: 7px;
+
+  background: white;
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 8px 3px currentColor;
+}
+
+/* FIVE METEOR EASTER EGG */
+
+.secret {
+  left: 64%;
+  top: 12%;
+
+  opacity: 0;
+
+  color: white;
+
+  font-size: 2rem;
+
+  text-shadow:
+    0 0 8px #753dab,
+    0 0 18px #bc88ff;
+}
+
+/* ==========================================
+   PROJECT AND ARTICLE PREVIEWS
+========================================== */
+
+.peek {
+  font: inherit;
+
+  color: inherit;
+  background: none;
+
+  border: 1px solid var(--line);
+
+  padding: .2rem .6rem;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  transition:
+    background .2s,
+    border-color .2s;
+}
+
+.peek:hover {
+  background: var(--sky);
+
+  border-color: var(--accent);
+}
+
+.summary {
+  padding: 1rem;
+
+  background: var(--sky);
+
+  border: 1px solid var(--line);
+
+  border-radius: 12px;
+
+  animation: previewOpen .3s ease both;
+}
+
+.summary b {
+  display: flex;
+
+  gap: .7rem;
+
+  color: var(--accent);
+
+  font: 700 1.2rem monospace;
+
+  margin-bottom: .6rem;
+}
+
+.summary span {
+  animation: token .6s both;
+}
+
+.summary span:nth-child(2) {
+  animation-delay: .12s;
+}
+
+.summary span:nth-child(n+3) {
+  animation-delay: .24s;
+}
+
+@keyframes token {
+  from {
+    opacity: 0;
+    transform: translate(-8px,5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0,0);
+  }
+}
+
+@keyframes previewOpen {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   ARTICLE TITLE INTERACTIONS
+========================================== */
+
+.entry h3 {
+  transition:
+    transform .25s ease,
+    color .25s ease;
+}
+
+.entry h3:hover {
+  transform: translateX(4px);
+
+  color: var(--accent);
+}
+
+/* ==========================================
+   LAPTOP TERMINAL
+========================================== */
+
+#desk {
+  width: min(90%,30rem);
+
+  background: #101327;
+  color: #c9ffe0;
+
+  border: 1px solid #616390;
+
+  padding: 1.5rem;
+
+  border-radius: 16px;
+
+  font: 1rem/1.8 monospace;
+
+  box-shadow:
+    0 20px 80px #0007;
+}
+
+#desk[open] {
+  animation: terminalOpen .3s ease both;
+}
+
+#desk::backdrop {
+  background: #07081899;
+
+  backdrop-filter: blur(5px);
+}
+
+#desk button {
+  float: right;
+
+  cursor: pointer;
+
+  font-size: 1.2rem;
+
+  background: transparent;
+
+  border: none;
+
+  color: #ff9d9d;
+}
+
+#desk label {
+  display: block;
+}
+
+#desk input {
+  background: none;
+
+  font: inherit;
+
+  color: white;
+
+  border: 0;
+
+  width: 85%;
+}
+
+#desk output {
+  display: block;
+
+  color: #ffe1a9;
+}
+
+#desk p {
+  margin: 1rem 0;
+
+  color: #adc3e8;
+}
+
+@keyframes terminalOpen {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================
+   ILLUSTRATED FOOTER
+========================================== */
+
+.site-footer::after {
+  content: "";
+
+  display: block;
+
+  height: 5rem;
+
+  background:
+    linear-gradient(
+      var(--paper),
+      transparent
+    ),
+    url("./day.webp") center 46% / cover;
+}
+
+[data-theme=dark] .site-footer::after {
+  background-image:
+    linear-gradient(
+      var(--paper),
+      transparent
+    ),
+    url("./night.webp");
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media(max-width:54rem) {
+
+  .hero .wrap > .portrait {
+    width: 96px;
+    height: 112px;
+  }
+
+  .hero .wrap > .lead,
+  .hero .wrap > .profiles {
+    width: 100%;
+    max-width: 34rem;
+  }
+
+  .upper,
+  .lower {
+    height: 24px;
+    width: 10%;
+  }
+
+  .mug {
+    width: 6%;
+    left: 74%;
+    height: 12%;
+  }
+
+  .lamp {
+    min-height: 32px;
+  }
+
+  .secret {
+    font-size: 1.4rem;
+  }
+
+  .steam {
+    font-size: 1rem;
+  }
+
+  .summary {
+    padding: .9rem;
+  }
+
+  .summary b {
+    font-size: 1rem;
+  }
+}
+
+/* ==========================================
+   PAUSE BACKGROUND ANIMATIONS
+========================================== */
+
+html.page-hidden *,
+html.page-hidden *::before,
+html.page-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media(prefers-reduced-motion:reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* END OF ANIMATIONS.CSS */
