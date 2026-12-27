@@ -865,4 +865,47 @@ html.page-hidden *::after {
   }
 }
 
+
+/* ==========================================
+   PREVENT ACCIDENTAL TEXT SELECTION
+========================================== */
+
+.scene,
+.scene *,
+.cat,
+.cat *,
+.kitty,
+.kitty *,
+.spot,
+.object,
+.meteor,
+.ripple,
+.secret,
+.travel-cat,
+.travel-cat * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cat,
+.spot,
+.object,
+.travel-cat {
+  touch-action: manipulation;
+}
+
+.scene img,
+.kitty,
+.cat span,
+.meteor,
+.ripple,
+.secret {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
 /* END OF ANIMATIONS.CSS */
