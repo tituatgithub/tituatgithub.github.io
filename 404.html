@@ -1,272 +1,187 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-
-  <meta charset="utf-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1">
-
-  <meta name="robots" content="noindex">
-
-  <title>404 — Muffin got lost</title>
-
-  <link
-    rel="icon"
-    href="/assets/favicon.svg">
-
-  <style>
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-
-      display: grid;
-      place-items: center;
-
-      background:
-        linear-gradient(
-          #090b25a8,
-          #090b25c9
-        ),
-        url("/night.webp") center / cover;
-
-      background-color: #101127;
-
-      color: #faf6ff;
-
-      font-family:
-        system-ui,
-        sans-serif;
-
-      overflow-x: hidden;
-    }
-
-    main {
-      position: relative;
-      z-index: 2;
-
-      width: min(90%, 520px);
-
-      padding: 2.5rem 1.5rem;
-
-      text-align: center;
-
-      background: #101127b8;
-
-      border: 1px solid #ffffff24;
-
-      border-radius: 24px;
-
-      backdrop-filter: blur(14px);
-
-      box-shadow: 0 24px 90px #0004;
-    }
-
-    h1 {
-      margin: 0;
-
-      font-size: clamp(5rem, 14vw, 9rem);
-
-      line-height: 1;
-
-      letter-spacing: -.08em;
-
-      color: #d7bdff;
-    }
-
-    h2 {
-      margin: 1rem 0;
-
-      font-size: 1.7rem;
-
-      letter-spacing: -.04em;
-    }
-
-    p {
-      line-height: 1.7;
-
-      color: #cecee9;
-    }
-
-    .muffin {
-      font: bold 1.5rem/1.25 monospace;
-
-      color: #ffcd9e;
-
-      white-space: pre;
-
-      margin: 1.5rem auto;
-
-      animation:
-        breathe 3s ease-in-out infinite;
-    }
-
-    .home {
-      display: inline-block;
-
-      margin-top: 1rem;
-
-      padding: .9rem 1.5rem;
-
-      border-radius: 10px;
-
-      background: #ffbe85;
-
-      color: #211837;
-
-      text-decoration: none;
-
-      font-weight: 650;
-
-      transition: transform .25s ease;
-    }
-
-    .home:hover {
-      transform: translateY(-4px);
-    }
-
-    .secondary {
-      display: block;
-
-      margin-top: 1.3rem;
-
-      color: #d7bdff;
-
-      font-size: .95rem;
-    }
-
-    .star {
-      position: fixed;
-
-      width: 3px;
-      height: 3px;
-
-      border-radius: 50%;
-
-      background: white;
-
-      box-shadow:
-        0 0 8px #cab0ff;
-
-      pointer-events: none;
-
-      animation:
-        twinkle 3s infinite alternate;
-    }
-
-    @keyframes breathe {
-
-      0%, 100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-6px);
-      }
-
-    }
-
-    @keyframes twinkle {
-
-      from {
-        opacity: .1;
-      }
-
-      to {
-        opacity: 1;
-      }
-
-    }
-
-    @media(prefers-reduced-motion:reduce) {
-
-      * {
-        animation: none !important;
-        transition: none !important;
-      }
-
-    }
-
-  </style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+
+<title>404 — Muffin misplaced this page</title>
+
+<link rel="icon" href="/assets/favicon.svg">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  background:
+    linear-gradient(#090b2599,#090b25bb),
+    url("/night.webp") center/cover;
+  background-color:#101127;
+  color:#faf6ff;
+  font-family:system-ui,sans-serif;
+}
+
+main{
+  width:min(90%,520px);
+  padding:2rem;
+  text-align:center;
+  background:#101127cc;
+  border:1px solid #ffffff24;
+  border-radius:24px;
+  backdrop-filter:blur(14px);
+}
+
+h1{
+  margin:0;
+  font-size:clamp(5rem,14vw,9rem);
+  letter-spacing:-.08em;
+  color:#d7bdff;
+}
+
+p{
+  color:#cecee9;
+  line-height:1.7;
+}
+
+a{
+  display:block;
+  margin:1rem auto;
+  color:#d7bdff;
+}
+
+.home{
+  display:inline-block;
+  background:#ffbe85;
+  color:#211837;
+  padding:12px 22px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:650;
+}
+
+button{
+  cursor:pointer;
+  border:1px solid #ba99ec;
+  background:transparent;
+  border-radius:12px;
+  padding:12px 18px;
+  color:white;
+}
+
+svg{
+  max-width:100%;
+  animation:breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe{
+  50%{transform:translateY(-5px)}
+}
+
+@media(prefers-reduced-motion:reduce){
+  svg{animation:none}
+}
+</style>
 </head>
 
 <body>
 
-  <main>
+<main>
 
-    <h1>404</h1>
+<h1>404</h1>
 
-    <div class="muffin" aria-hidden="true"> /\_/\
-( o.o )
- &gt; ^ &lt;</div>
+<svg width="230" height="112"
+     viewBox="0 0 230 112"
+     aria-hidden="true">
 
-    <h2>Muffin got lost.</h2>
+<path d="M18 103H212" stroke="#ba99ec"/>
 
-    <p>
-      We searched the lake, checked the books
-      and even looked behind the laptop.
-      This page is nowhere to be found.
-    </p>
+<g transform="rotate(-13 63 90)">
+  <rect x="18" y="77" width="90" height="15"
+        rx="5" fill="#78d4cb"/>
+  <path d="M25 84h77"
+        stroke="#fff4da" stroke-width="6"/>
+</g>
 
-    <a class="home" href="/">
-      🐾 Take Muffin home
-    </a>
+<g transform="rotate(21 75 58)">
+  <rect x="37" y="52" width="80" height="15"
+        rx="4" fill="#ffb77c"/>
+  <path d="M42 59h68"
+        stroke="#fff4da" stroke-width="6"/>
+</g>
 
-    <a class="secondary" href="/#projects">
-      Explore projects instead
-    </a>
+<path d="M152 94q55 10 41-25"
+      stroke="#bb94f1" stroke-width="10"
+      fill="none" stroke-linecap="round"/>
 
-  </main>
+<ellipse cx="148" cy="77" rx="30" ry="26"
+         fill="#30244e" stroke="#bb94f1"
+         stroke-width="3"/>
 
-  <script>
+<path d="M118 43V11L137 24Q148 21 159 24L177 11V47Q176 65 148 65Q118 65 118 43"
+      fill="#251d43" stroke="#dab8ff"
+      stroke-width="3"/>
 
-    const reduced = matchMedia(
-      "(prefers-reduced-motion: reduce)"
+<g fill="#ffcc81">
+  <circle cx="135" cy="43" r="4"/>
+  <circle cx="160" cy="43" r="4"/>
+</g>
+
+<path d="M144 50h8l-4 5Z" fill="#ff98aa"/>
+
+<text id="heart" x="190" y="32"
+      fill="#ff86ad" opacity="0"
+      font-size="26">♥</text>
+
+</svg>
+
+<h2>Muffin misplaced this page.</h2>
+
+<p>
+  He insists it was here a minute ago.
+  We found the books, at least.
+</p>
+
+<a class="home" href="/">Take me home</a>
+
+<a href="/#projects">Explore projects</a>
+
+<button id="forgive">Forgive Muffin</button>
+
+<p id="response" role="status"></p>
+
+</main>
+
+<script>
+document.getElementById("forgive").onclick=()=>{
+
+  const heart=document.getElementById("heart");
+
+  heart.setAttribute("opacity","1");
+
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+
+    heart.animate(
+      {
+        transform:[
+          "translateY(14px)",
+          "translateY(0)"
+        ],
+        opacity:[0,1]
+      },
+      500
     );
 
-    if (!reduced.matches) {
+  }
 
-      for (let i = 0; i < 45; i++) {
+  document.getElementById("response").textContent=
+    "Purr. We're friends again. ♥";
 
-        const star =
-          document.createElement("span");
-
-        star.className = "star";
-
-        star.setAttribute(
-          "aria-hidden",
-          "true"
-        );
-
-        star.style.left =
-          Math.random() * 100 + "%";
-
-        star.style.top =
-          Math.random() * 100 + "%";
-
-        star.style.animationDelay =
-          -Math.random() * 4 + "s";
-
-        star.style.animationDuration =
-          1.5 + Math.random() * 3 + "s";
-
-        document.body.append(star);
-
-      }
-
-    }
-
-  </script>
+};
+</script>
 
 </body>
-
 </html>
