@@ -197,6 +197,31 @@
   // CREATE A SHOOTING STAR
   // ==========================================
 
+  // Automatic nighttime shooting stars
+
+  setInterval(() => {
+
+    if (
+      document.hidden ||
+      reduced.matches ||
+      meteors.length ||
+      document.documentElement.dataset.theme !== "dark" ||
+      scene.getBoundingClientRect().bottom < 100 ||
+      document.querySelector("dialog[open]")
+    ) return;
+
+    const rect = scene.getBoundingClientRect();
+
+    launch(
+      Math.min(
+        width * .77,
+        innerWidth * .72 - rect.left
+      ),
+      height * .12
+    );
+
+  }, 60000);
+
   function launch(x, y) {
 
     if (reduced.matches) return;
