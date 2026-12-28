@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <meta name="description"
+        content="FirstSteps AI is a multimodal research prototype combining infant cry analysis, skin image classification and MedGemma.">
+
+  <title>FirstSteps AI — Divyansh Pathak</title>
+
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+
+</head>
+
+<body data-source="projects/firststeps-ai.html">
+
+  <a class="skip" href="#main">
+    Skip to content
+  </a>
+
+  <header class="site-header">
+
+    <div class="wrap">
+
+      <a class="brand" href="../index.html">
+        <span aria-hidden="true">द</span>
+        Divyansh
+      </a>
+
+      <div class="header-controls">
+
+        <nav aria-label="Main navigation">
+
+          <a href="../index.html#publications">
+            Publications
+          </a>
+
+          <a href="../index.html#research">
+            Research
+          </a>
+
+          <a href="../index.html#projects">
+            Projects
+          </a>
+
+          <a href="../index.html#contact">
+            Contact
+          </a>
+
+        </nav>
+
+        <a class="cv" href="../cv.pdf">
+          Résumé
+        </a>
+
+        <button
+          aria-label="Dark mode"
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-pressed="false"
+          hidden>
+          <span aria-hidden="true"></span>
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main id="main" class="wrap">
+
+    <article class="project-article">
+
+      <header>
+
+        <p class="eyebrow">
+          Multimodal learning · Team Muffin
+        </p>
+
+        <h1>FirstSteps AI</h1>
+
+        <p class="lead">
+          A multimodal research prototype exploring how
+          specialist audio and image classifiers can
+          work alongside MedGemma to interpret infant
+          cries and skin images.
+        </p>
+
+        <p class="muted" style="margin-top:1rem">
+          Sneha Chakraborty and
+          <strong>Divyansh Pathak</strong>
+        </p>
+
+        <div class="links" style="margin-top:1.25rem">
+
+          <a href="https://github.com/Kweenbee187/FirstSteps-AI">
+            View repository ↗
+          </a>
+
+        </div>
+
+      </header>
+
+      <section>
+
+        <h2>Two kinds of input</h2>
+
+        <p>
+          An infant's cry is an audio signal.
+          A photograph of a skin condition is a visual
+          signal. Each requires a different representation
+          and a different classification strategy.
+        </p>
+
+        <p style="margin-top:1rem">
+          With FirstSteps AI, we explored how these
+          specialised pipelines could share a common
+          interpretation layer using MedGemma 1.5 4B IT.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>Understanding infant cries</h2>
+
+        <p>
+          We converted audio recordings into
+          128-band mel spectrograms and used a
+          ResNet18-based classification pipeline.
+        </p>
+
+        <p style="margin-top:1rem">
+          The pipeline first identifies whether the
+          recording contains a cry. Subsequent stages
+          distinguish hunger from other categories
+          before considering more specific subtypes.
+        </p>
+
+        <p style="margin-top:1rem">
+          We passed the resulting probabilities,
+          acoustic features and a waveform visualisation
+          to MedGemma for interpretation.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>Working with imbalanced data</h2>
+
+        <p>
+          Approximately 83% of the DonateACry data
+          belonged to the hunger category.
+          This made class imbalance an important
+          consideration during training.
+        </p>
+
+        <figure style="margin:1.5rem 0">
+
+          <div style="
+            display:flex;
+            height:2.2rem;
+            border-radius:.65rem;
+            overflow:hidden;
+          ">
+
+            <div style="
+              width:83%;
+              background:#8b68c5;
+              color:white;
+              display:grid;
+              place-items:center;
+              font-weight:650;
+            ">
+              83%
+            </div>
+
+            <div style="
+              width:17%;
+              background:#7be4da;
+              color:#172743;
+              display:grid;
+              place-items:center;
+              font-weight:650;
+            ">
+              17%
+            </div>
+
+          </div>
+
+          <div style="
+            display:flex;
+            justify-content:space-between;
+            margin-top:.65rem;
+            font-size:.88rem;
+          ">
+
+            <span>Hunger</span>
+            <span>Other categories</span>
+
+          </div>
+
+          <figcaption style="
+            margin-top:.8rem;
+            font-size:.88rem;
+            opacity:.8;
+          ">
+            Approximate class distribution in DonateACry.
+          </figcaption>
+
+        </figure>
+
+        <p>
+          We experimented with weighted sampling and
+          class-weighted loss to account for the uneven
+          representation of different categories.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>Analysing skin images</h2>
+
+        <p>
+          The second pipeline uses a ResNet18 classifier
+          trained on seven categories from DermNet.
+        </p>
+
+        <p style="margin-top:1rem">
+          We used macro F1 as the primary evaluation
+          metric to give each category equal importance
+          when assessing classification performance.
+        </p>
+
+        <p style="margin-top:1rem">
+          The original photograph and predicted class
+          probabilities are provided to MedGemma as
+          context for generating an explanation.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>What we wanted to explore</h2>
+
+        <p>
+          The central idea was to combine the strengths
+          of task-specific classifiers with the ability
+          of a multimodal language model to communicate
+          the information contained in their outputs.
+        </p>
+
+        <p style="margin-top:1rem">
+          This also raises questions about uncertainty,
+          error propagation and how model predictions
+          should be communicated in sensitive settings.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>Built with</h2>
+
+        <p>
+          PyTorch · ResNet18 · MedGemma 1.5 ·
+          Mel spectrograms · Computer vision ·
+          Multimodal learning
+        </p>
+
+      </section>
+
+      <aside style="
+        margin-top:2rem;
+        padding:1rem 1.2rem;
+        border-left:3px solid var(--accent);
+        background:color-mix(
+          in srgb,
+          var(--accent) 6%,
+          transparent
+        );
+        border-radius:0 .65rem .65rem 0;
+        font-size:.92rem;
+      ">
+
+        <strong>Research prototype</strong>
+
+        <p style="margin-top:.4rem">
+          FirstSteps AI is an experimental system.
+          It has not been clinically validated and
+          should not be used for medical diagnosis
+          or treatment decisions.
+        </p>
+
+      </aside>
+
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+
+    <div class="wrap">
+
+      <span>Divyansh Pathak</span>
+
+      <a href="../index.html#projects">
+        Back to projects
+      </a>
+
+    </div>
+
+  </footer>
+
+  <script src="../edit.js"></script>
+
+</body>
+</html>
