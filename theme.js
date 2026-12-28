@@ -1,12 +1,15 @@
 (() => {
 
   // ==========================================
-  // WEBSITE ROOT
+  // DIVYANSH PATHAK — SHARED WEBSITE LOADER
   // ==========================================
 
   const base = new URL(
+
     ".",
+
     document.currentScript.src
+
   );
 
   const root = document.documentElement;
@@ -15,10 +18,16 @@
     "divyansh-portfolio-theme";
 
   const systemTheme = matchMedia(
+
     "(prefers-color-scheme: dark)"
+
   );
 
   let preferredTheme;
+
+  // ==========================================
+  // SAVED THEME
+  // ==========================================
 
   try {
 
@@ -26,10 +35,6 @@
       localStorage.getItem(storageKey);
 
   } catch {}
-
-  // ==========================================
-  // DETERMINE THEME
-  // ==========================================
 
   function currentTheme() {
 
@@ -46,7 +51,9 @@
     }
 
     return systemTheme.matches
+
       ? "dark"
+
       : "light";
 
   }
@@ -84,31 +91,49 @@
   applyTheme();
 
   systemTheme.addEventListener(
+
     "change",
+
     applyTheme
+
   );
 
   // ==========================================
-  // ANIMATION STYLESHEET
+  // STYLESHEET LOADER
   // ==========================================
 
-  const stylesheet =
-    document.createElement("link");
+  function loadCSS(filename) {
 
-  stylesheet.rel = "stylesheet";
+    const url = new URL(
+      filename,
+      base
+    ).href;
 
-  stylesheet.href = new URL(
+    const existing = Array.from(
 
-    "animations.css",
+      document.querySelectorAll(
+        'link[rel="stylesheet"]'
+      )
 
-    base
+    ).some(link => link.href === url);
 
-  ).href;
+    if (existing) return;
 
-  document.head.append(stylesheet);
+    const stylesheet =
+      document.createElement("link");
+
+    stylesheet.rel = "stylesheet";
+
+    stylesheet.href = url;
+
+    document.head.append(stylesheet);
+
+  }
+
+  loadCSS("animations.css");
 
   // ==========================================
-  // SWITCH THEME
+  // THEME SWITCHER
   // ==========================================
 
   function toggleTheme() {
@@ -141,17 +166,46 @@
   // SCRIPT LOADER
   // ==========================================
 
-  function loadScript(filename) {
+  function loadScript(filename, fallback) {
+
+    const url = new URL(
+
+      filename,
+
+      base
+
+    ).href;
+
+    const existing = Array.from(
+
+      document.scripts
+
+    ).some(script => script.src === url);
+
+    if (existing) return;
 
     const script =
       document.createElement("script");
 
-    script.src = new URL(
-      filename,
-      base
-    ).href;
+    script.src = url;
 
     script.async = false;
+
+    if (fallback) {
+
+      script.addEventListener(
+
+        "error",
+
+        fallback,
+
+        {
+          once: true
+        }
+
+      );
+
+    }
 
     document.head.append(script);
 
@@ -187,17 +241,87 @@
 
       });
 
-      // Available across every page
+      // ======================================
+      // SHARED NAVIGATION
+      // ======================================
 
       loadScript("navigation.js");
 
+      // ======================================
+      // TRAVELLING COMPANION
+      // ======================================
+
       loadScript("companion.js");
 
-      // Homepage interactions
+      // ======================================
+      // RESEARCH SHOWCASE
+      // ======================================
 
-      if (document.querySelector(".scene")) {
+      const homepage = Boolean(
+
+        document.querySelector(".scene")
+
+      );
+
+      const hasShowcase = Boolean(
+
+        document.querySelector(
+
+          ".gallery, .journey, " +
+
+          "[data-art], [data-demo], " +
+
+          "[data-search]"
+
+        )
+
+      );
+
+      const article = Boolean(
+
+        document.querySelector(
+          ".project-article"
+        )
+
+      );
+
+      if (hasShowcase || article) {
+
+        loadCSS("showcase.css");
+
+        loadScript(
+
+          "showcase.js",
+
+          () => {
+
+            if (homepage) {
+
+              loadScript("previews.js");
+
+            }
+
+          }
+
+        );
+
+      } else if (homepage) {
 
         loadScript("previews.js");
+
+      }
+
+      // ======================================
+      // MUFFIN PERSONALITY AND STATISTICS
+      // ======================================
+
+      loadScript("muffin.js");
+
+      // ======================================
+      // HOMEPAGE INTERACTIONS
+      // ======================================
+
+      if (homepage) {
 
         loadScript("terminal.js");
 
