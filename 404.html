@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1">
+
+  <meta name="robots" content="noindex">
+
+  <title>404 — Muffin got lost</title>
+
+  <link
+    rel="icon"
+    href="/assets/favicon.svg">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+
+      display: grid;
+      place-items: center;
+
+      background:
+        linear-gradient(
+          #090b25a8,
+          #090b25c9
+        ),
+        url("/night.webp") center / cover;
+
+      background-color: #101127;
+
+      color: #faf6ff;
+
+      font-family:
+        system-ui,
+        sans-serif;
+
+      overflow-x: hidden;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+
+      width: min(90%, 520px);
+
+      padding: 2.5rem 1.5rem;
+
+      text-align: center;
+
+      background: #101127b8;
+
+      border: 1px solid #ffffff24;
+
+      border-radius: 24px;
+
+      backdrop-filter: blur(14px);
+
+      box-shadow: 0 24px 90px #0004;
+    }
+
+    h1 {
+      margin: 0;
+
+      font-size: clamp(5rem, 14vw, 9rem);
+
+      line-height: 1;
+
+      letter-spacing: -.08em;
+
+      color: #d7bdff;
+    }
+
+    h2 {
+      margin: 1rem 0;
+
+      font-size: 1.7rem;
+
+      letter-spacing: -.04em;
+    }
+
+    p {
+      line-height: 1.7;
+
+      color: #cecee9;
+    }
+
+    .muffin {
+      font: bold 1.5rem/1.25 monospace;
+
+      color: #ffcd9e;
+
+      white-space: pre;
+
+      margin: 1.5rem auto;
+
+      animation:
+        breathe 3s ease-in-out infinite;
+    }
+
+    .home {
+      display: inline-block;
+
+      margin-top: 1rem;
+
+      padding: .9rem 1.5rem;
+
+      border-radius: 10px;
+
+      background: #ffbe85;
+
+      color: #211837;
+
+      text-decoration: none;
+
+      font-weight: 650;
+
+      transition: transform .25s ease;
+    }
+
+    .home:hover {
+      transform: translateY(-4px);
+    }
+
+    .secondary {
+      display: block;
+
+      margin-top: 1.3rem;
+
+      color: #d7bdff;
+
+      font-size: .95rem;
+    }
+
+    .star {
+      position: fixed;
+
+      width: 3px;
+      height: 3px;
+
+      border-radius: 50%;
+
+      background: white;
+
+      box-shadow:
+        0 0 8px #cab0ff;
+
+      pointer-events: none;
+
+      animation:
+        twinkle 3s infinite alternate;
+    }
+
+    @keyframes breathe {
+
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+
+    }
+
+    @keyframes twinkle {
+
+      from {
+        opacity: .1;
+      }
+
+      to {
+        opacity: 1;
+      }
+
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <main>
+
+    <h1>404</h1>
+
+    <div class="muffin" aria-hidden="true"> /\_/\
+( o.o )
+ &gt; ^ &lt;</div>
+
+    <h2>Muffin got lost.</h2>
+
+    <p>
+      We searched the lake, checked the books
+      and even looked behind the laptop.
+      This page is nowhere to be found.
+    </p>
+
+    <a class="home" href="/">
+      🐾 Take Muffin home
+    </a>
+
+    <a class="secondary" href="/#projects">
+      Explore projects instead
+    </a>
+
+  </main>
+
+  <script>
+
+    const reduced = matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    if (!reduced.matches) {
+
+      for (let i = 0; i < 45; i++) {
+
+        const star =
+          document.createElement("span");
+
+        star.className = "star";
+
+        star.setAttribute(
+          "aria-hidden",
+          "true"
+        );
+
+        star.style.left =
+          Math.random() * 100 + "%";
+
+        star.style.top =
+          Math.random() * 100 + "%";
+
+        star.style.animationDelay =
+          -Math.random() * 4 + "s";
+
+        star.style.animationDuration =
+          1.5 + Math.random() * 3 + "s";
+
+        document.body.append(star);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+
+</html>
