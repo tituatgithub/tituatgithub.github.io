@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1">
+
+  <title>
+    Neither Here Nor There — Divyansh Pathak
+  </title>
+
+  <meta
+    name="description"
+    content="Understanding cross-lingual representation dynamics in Hindi-English code-mixed text.">
+
+  <meta
+    property="og:title"
+    content="Neither Here Nor There">
+
+  <meta
+    property="og:image"
+    content="https://tituatgithub.github.io/night.webp">
+
+  <link rel="icon" href="../assets/favicon.svg">
+
+  <link rel="stylesheet" href="../style.css">
+
+  <script src="../theme.js"></script>
+
+</head>
+
+<body data-source="publications/neither-here-nor-there.html">
+
+  <a class="skip" href="#main">
+    Skip to content
+  </a>
+
+  <header class="site-header" id="top">
+
+    <div class="wrap">
+
+      <a class="brand" href="../index.html">
+
+        <span aria-hidden="true">द</span>
+
+        Divyansh
+
+      </a>
+
+      <div class="header-controls">
+
+        <nav aria-label="Main navigation">
+
+          <a href="../index.html#publications">
+            Publications
+          </a>
+
+          <a href="../index.html#research">
+            Research
+          </a>
+
+          <a href="../index.html#projects">
+            Projects
+          </a>
+
+          <a href="../index.html#contact">
+            Contact
+          </a>
+
+        </nav>
+
+        <a class="cv" href="../cv.pdf">
+          Résumé
+        </a>
+
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Dark mode"
+          data-theme-toggle
+          aria-pressed="false"
+          hidden>
+
+          <span aria-hidden="true"></span>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main id="main" class="wrap">
+
+    <article class="project-article">
+
+      <a
+        class="read-link"
+        href="../index.html#publications">
+
+        ← Publications
+
+      </a>
+
+      <header>
+
+        <p class="eyebrow">
+          Findings of EMNLP 2026
+        </p>
+
+        <h1>Neither Here Nor There</h1>
+
+        <p class="lead">
+          Cross-Lingual Representation Dynamics
+          of Code-Mixed Text — A Hindi–English
+          Case Study
+        </p>
+
+        <p class="muted">
+          Debajyoti Mazumder,
+          <strong>Divyansh Pathak</strong>,
+          Prashant Kodali and Jasabanta Patro
+        </p>
+
+        <div class="links">
+
+          <a href="https://aclanthology.org/2026.findings-emnlp.1748/">
+            Paper ↗
+          </a>
+
+          <a href="https://github.com/debajyotimaz/tri_align_EMNLP_2026">
+            Code ↗
+          </a>
+
+          <button
+            class="cite-button"
+            type="button"
+            data-cite="neither">
+
+            Copy BibTeX
+
+          </button>
+
+        </div>
+
+      </header>
+
+      <section>
+
+        <h2>
+          Where does code-mixed text belong?
+        </h2>
+
+        <p>
+          When someone switches between Hindi
+          and English within a sentence, how
+          does a multilingual encoder represent
+          that sentence internally?
+        </p>
+
+        <p>
+          We investigated whether code-mixed
+          representations resemble English,
+          Hindi, or occupy a distinct region
+          of the representation space.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>
+          One meaning, three sentences
+        </h2>
+
+        <p>
+          Switch between the examples below
+          to explore how the same meaning can
+          be expressed in three language settings.
+        </p>
+
+        <div class="demo"></div>
+
+      </section>
+
+      <section>
+
+        <h2>Our approach</h2>
+
+        <p>
+          We constructed a parallel corpus
+          containing English, Devanagari Hindi
+          and Romanized Hindi–English code-mixed
+          sentences.
+        </p>
+
+        <p>
+          We examined the internal behaviour of
+          multilingual encoders and their
+          code-mix-adapted variants using three
+          complementary analyses.
+        </p>
+
+        <div class="demo">
+
+          <h3>Representation similarity</h3>
+
+          <p>
+            Centered Kernel Alignment helped
+            us compare representation structures.
+          </p>
+
+          <h3 style="margin-top:1.2rem">
+            Token saliency
+          </h3>
+
+          <p>
+            We examined the relative importance
+            of individual tokens.
+          </p>
+
+          <h3 style="margin-top:1.2rem">
+            Uncertainty
+          </h3>
+
+          <p>
+            Entropy-based analysis helped us
+            study differences in representational
+            uncertainty.
+          </p>
+
+        </div>
+
+      </section>
+
+      <section>
+
+        <h2>What we found</h2>
+
+        <p>
+          Standard multilingual encoders aligned
+          English and Hindi representations well,
+          while code-mixed inputs remained less
+          closely aligned with either language.
+        </p>
+
+        <p>
+          Continued pre-training on code-mixed
+          data improved English–code-mixed
+          alignment while weakening alignment
+          between English and Hindi.
+        </p>
+
+        <p>
+          Our interpretability analysis also
+          revealed an English-dominant semantic
+          subspace, with native-script Hindi
+          providing complementary information.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>Trilingual alignment</h2>
+
+        <p>
+          We developed a post-training alignment
+          objective to bring code-mixed
+          representations closer to both
+          constituent languages.
+        </p>
+
+        <p>
+          This produced more balanced cross-lingual
+          alignment and improved downstream
+          performance on sentiment analysis and
+          hate speech detection.
+        </p>
+
+        <a
+          class="read-link"
+          href="./indicklar.html">
+
+          Explore IndicKLAR →
+
+        </a>
+
+      </section>
+
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+
+    <div class="wrap">
+
+      <span>Divyansh Pathak</span>
+
+      <a href="../index.html#publications">
+        Back to publications
+      </a>
+
+    </div>
+
+  </footer>
+
+  <script src="../edit.js"></script>
+
+</body>
+
+</html>
