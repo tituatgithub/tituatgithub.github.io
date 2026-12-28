@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Muffin's Lake</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:auto;
+  max-width:650px;
+  padding:16px;
+  background:#10132b;
+  color:#fff4ea;
+  font:15px/1.5 system-ui;
+}
+h1{
+  font: bold 1.8rem Georgia;
+  color:#ffd196;
+  margin:0;
+}
+header,nav,.stats{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+button{
+  background:#323659;
+  color:white;
+  border:1px solid #ffffff20;
+  padding:12px;
+  border-radius:12px;
+  cursor:pointer;
+  font:600 15px system-ui;
+  touch-action:manipulation;
+  user-select:none;
+}
+button:hover{filter:brightness(1.2)}
+nav button{flex:1}
+#star,#action{background:#ffca91;color:#221b38}
+#fish{background:#8ae0d5;color:#152938}
+canvas{
+  display:block;
+  width:100%;
+  height:clamp(200px,45dvh,390px);
+  background:#26294d;
+  border-radius:18px;
+  margin:12px 0;
+  touch-action:none;
+}
+.stats{font-size:14px;font-weight:650}
+#lives{color:#ff9db5}
+#message{color:#ffdb9f;min-height:24px}
+details{border-top:1px solid #414463;padding:12px 0}
+summary{cursor:pointer;color:#94e5da;font-weight:600}
+small{color:#c3c5dd}
+a{color:#d5baff}
+[hidden]{display:none!important}
+#collection{display:flex;flex-wrap:wrap;gap:8px}
+#collection span{
+  background:#292d50;
+  padding:8px;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Muffin’s Lake</h1>
+  <button id="close">×</button>
+</header>
+
+<p id="intro">Choose your little adventure.</p>
+
+<div class="stats">
+  <span id="score">0 points</span>
+  <span id="timer"></span>
+  <span id="lives"></span>
+</div>
+
+<canvas id="lake" width="1200" height="800"></canvas>
+
+<nav id="menu">
+  <button id="star">✦ Starfall</button>
+  <button id="fish">🎣 Fishing</button>
+</nav>
+
+<nav id="controls" hidden>
+  <button id="left">←</button>
+  <button id="action">Pause</button>
+  <button id="right">→</button>
+  <button id="pause">Pause</button>
+</nav>
+
+<nav id="end" hidden>
+  <button id="again">Play again</button>
+  <button id="home">Main menu</button>
+</nav>
+
+<p id="message" role="status">
+  Muffin is ready to sail.
+</p>
+
+<details>
+  <summary>🏆 Personal leaderboard</summary>
+  <div id="boards"></div>
+</details>
+
+<details>
+  <summary>🐟 Fish collection</summary>
+  <div id="collection"></div>
+</details>
+
+<details>
+  <summary>🏅 Achievements</summary>
+  <div id="badges"></div>
+</details>
+
+<details>
+  <summary>How to play</summary>
+  <p>Use arrow keys, A/D, touch or drag to steer.</p>
+  <p>
+    Starfall — Collect stars and golden fish.
+    Avoid rocks. Five consecutive catches double
+    your points. Collect hearts, shields, magnets
+    and hourglasses.
+  </p>
+  <p>
+    Fishing — Position your boat and press Cast
+    or Space. You get ten attempts.
+  </p>
+</details>
+
+<small id="storage">
+  Personal records are stored on this browser.
+</small>
+
+<p><a href="moonlake.html" download id="offline">
+  Save an offline copy
+</a></p>
+
+<script>
+const $=id=>document.getElementById(id);
+const canvas=$("lake");
+const ctx=canvas.getContext("2d");
+ctx.scale(2,2);
+
+const rand=(a,b)=>a+Math.random()*(b-a);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+const KEY="muffin-lake-records-v1";
+
+let records={
+  star:[],fish:[],
+  games:0,stars:0,hearts:0,
+  longest:0,
+  collection:Array(7).fill(0)
+};
+
+try{
+  Object.assign(records,
+    JSON.parse(localStorage.getItem(KEY)||"{}"));
+}catch{}
+
+const names=[
+  "Silver fish","Tropical fish","Squid",
+  "Pufferfish","Golden fish","Old boot",
+  "Message in a bottle"
+];
+
+const icons=["🐟","🐠","🦑","🐡","✨","👢","📜"];
+const values=[10,25,50,75,150,0,100];
+
+let mode="star";
+let state="menu";
+let x=300,target=300,velocity=0;
+let score=0,time=0,lives=3,casts=10;
+let items=[],particles=[],hook=null;
+let next=0,combo=0,shield=0;
+let magnet=0,slow=0,immune=0;
+let clock=0,record=false;
+const keys=new Set();
+
+let night=true;
+
+try{
+  night=parent.document.documentElement.dataset.theme
+    ? parent.document.documentElement.dataset.theme==="dark"
+    : matchMedia("(prefers-color-scheme:dark)").matches;
+}catch{}
+
+const reduced=matchMedia(
+  "(prefers-reduced-motion:reduce)"
+).matches;
+
+function save(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(records));
+  }catch{
+    $("storage").textContent="Storage unavailable. Session only.";
+  }
+}
+
+function board(){
+  $("boards").innerHTML=["star","fish"].map(k=>
+    "<h3>"+(k==="star"?"Starfall":"Fishing")+"</h3>"+
+    (records[k].map((s,i)=>
+      "<p>"+["🥇","🥈","🥉","4.","5."][i]+
+      " "+Number(s.score)+" pts · "+
+      new Date(s.date).toLocaleDateString()+"</p>"
+    ).join("")||"No completed games yet.")
+  ).join("");
+
+  $("collection").innerHTML=names.map((n,i)=>
+    "<span>"+(records.collection[i]
+      ?icons[i]+" "+n+" × "+records.collection[i]
+      :"❓ Undiscovered")+"</span>"
+  ).join("");
+
+  const badges=[
+    ["First Voyage",records.games>0],
+    ["Smooth Sailing",records.longest>=30],
+    ["Captain Muffin",records.longest>=60],
+    ["Nine Lives",records.hearts>=9],
+    ["Stargazer",records.stars>=100],
+    ["Unsinkable",records.longest>=180],
+    ["PhD in Sailing",records.longest>=300],
+    ["Reviewer 2",records.longest>=600],
+    ["Touch Grass",records.longest>=900]
+  ];
+
+  $("badges").innerHTML=badges.map(([name,done])=>
+    "<p>"+(done?"🏅":"🔒")+" "+name+"</p>"
+  ).join("");
+}
+
+function display(s){
+  state=s;
+  $("menu").hidden=s!=="menu";
+  $("controls").hidden=s!=="playing";
+  $("end").hidden=!["paused","over"].includes(s);
+  $("again").textContent=s==="paused"?"Resume":"Play again";
+  keys.clear();
+}
+
+function start(m){
+  mode=m;
+  score=time=combo=next=0;
+  shield=magnet=slow=immune=0;
+  lives=3;casts=10;
+  x=target=300;velocity=0;
+  items=[];particles=[];hook=null;
+  record=false;
+
+  display("playing");
+
+  $("intro").textContent=m==="star"
+    ?"Catch stars. Dodge rocks. Survive."
+    :"Ten casts. Let's catch something.";
+
+  $("action").textContent=m==="star"?"Pause":"Cast";
+  $("pause").hidden=m==="star";
+
+  $("message").textContent=m==="star"
+    ?"Enjoy the calm before the storm."
+    :"Muffin is hungry.";
+
+  if(m==="fish"){
+    for(let i=0;i<8;i++)items.push(makeFish(i,true));
+  }
+}
+
+function finish(){
+  if(state!=="playing"&&state!=="paused")return;
+
+  record=score>(records[mode][0]?.score||0);
+
+  records[mode].push({score,date:Date.now()});
+  records[mode].sort((a,b)=>b.score-a.score);
+  records[mode]=records[mode].slice(0,5);
+  records.games++;
+
+  if(mode==="star"){
+    records.longest=Math.max(records.longest,time);
+  }
+
+  save();
+  board();
+  display("over");
+
+  $("message").textContent=record
+    ?"🏆 Personal best! Muffin is proud."
+    :time>180
+    ?"We could have finished a paper in that time."
+    :"Back at the dock! "+score+" points.";
+
+  if(record)burst(x,220,"#ffd66b",45);
+}
+
+function pause(){
+  if(state==="playing"){
+    display("paused");
+    $("message").textContent="Paused. Muffin is taking a nap.";
+  }else if(state==="paused"){
+    display("playing");
+    $("message").textContent="Welcome back!";
+  }
+}
+
+function burst(x,y,color,n=12){
+  if(reduced)return;
+  for(let i=0;i<n;i++){
+    particles.push({
+      x,y,color,
+      vx:rand(-110,110),
+      vy:rand(-180,-20),
+      life:rand(.3,.8)
+    });
+  }
+}
+
+function spawn(){
+  const d=Math.log1p(time/45);
+  const speed=100+225*(1-Math.exp(-time/130));
+  const wave=time>=90&&(time-90)%28<3;
+
+  const lanes=[45,147,249,351,453,555];
+
+  const count=1+
+    (time>30&&Math.random()<.42?1:0)+
+    (wave?1:0);
+
+  if(time>180&&Math.random()<.08){
+    const gap=Math.floor(rand(0,5));
+
+    lanes.forEach((p,i)=>{
+      items.push({
+        type:i===gap||i===gap+1?"star":"rock",
+        x:p,base:p,y:-20,
+        speed,drift:0,phase:0,wall:true
+      });
+    });
+
+    next=time+1.2;
+    return;
+  }
+
+  for(let i=0;i<count;i++){
+    const p=Math.random();
+    const pos=lanes.splice(
+      Math.floor(Math.random()*lanes.length),1
+    )[0];
+
+    const type=time>15&&p<.18+.23*(1-Math.exp(-d))
+      ?"rock"
+      :p>.985?"heart"
+      :p>.97?"shield"
+      :p>.95?"slow"
+      :p>.93?"magnet"
+      :p>.89?"gold"
+      :p>.77?"shoot":"star";
+
+    items.push({
+      type,x:pos,base:pos,y:-20,
+      speed:speed*rand(.94,1.06),
+      drift:time>45?rand(-.3,.3):0,
+      phase:rand(0,6)
+    });
+  }
+
+  next=time+(.15+1/(1+.75*d))*(wave?.72:1);
+}
+
+function starfall(dt){
+  if(time>=next)spawn();
+
+  const step=dt*(time<slow?.5:1);
+
+  if(time<slow)next+=dt*.5;
+
+  for(const a of items){
+    a.y+=a.speed*step;
+
+    a.x=clamp(
+      a.base+a.drift*a.y+
+      (time>60&&!a.wall&&a.type==="rock"
+        ?32*Math.sin(a.y/55+a.phase):0),
+      18,582
+    );
+
+    const good=["star","shoot","gold"].includes(a.type);
+
+    if(good&&time<magnet&&Math.abs(a.x-x)<145){
+      a.x+=(x-a.x)*clamp((a.y-140)/175,0,1);
+    }
+
+    if(Math.abs(a.y-323)<19&&Math.abs(a.x-x)<42){
+      a.hit=true;
+
+      if(a.type==="rock"){
+        if(time>=immune&&time>=shield){
+          lives--;
+          combo=0;
+          immune=time+1.6;
+          burst(x,320,"#ff6677");
+          if(lives<=0){
+            finish();
+            return;
+          }
+        }
+      }else{
+        burst(a.x,a.y,"#ffdf89");
+
+        if(good){
+          combo++;
+          const value={
+            star:10,shoot:25,gold:50
+          }[a.type];
+
+          score+=value*(combo>=5?2:1);
+          if(a.type!=="gold")records.stars++;
+        }
+
+        if(a.type==="heart"){
+          lives=Math.min(3,lives+1);
+          records.hearts++;
+        }
+
+        if(a.type==="shield")shield=time+5;
+        if(a.type==="magnet")magnet=time+6;
+        if(a.type==="slow")slow=time+4;
+      }
+    }
+
+    if(!a.hit&&a.y>350&&good){
+      combo=0;
+      a.hit=true;
+    }
+  }
+
+  items=items.filter(a=>!a.hit&&a.y<420);
+
+  const effects=[];
+
+  if(time<shield)effects.push("🛡 Shield");
+  if(time<magnet)effects.push("🧲 Magnet");
+  if(time<slow)effects.push("⏳ Slow time");
+  if(combo>=5)effects.push("2× multiplier");
+  if(time>=120)effects.push("Wind");
+
+  $("message").textContent=effects.join(" · ")||
+    "Survive as long as you can!";
+}
+
+function makeFish(i,initial=false){
+  const p=Math.random();
+  const k=p<.36?0:p<.60?1:p<.72?2:
+    p<.80?3:p<.84?4:p<.95?5:6;
+
+  const vx=(Math.random()<.5?-1:1)*
+    (38+k*10+rand(0,30));
+
+  return{
+    k,vx,y:145+i*32,
+    x:initial?rand(20,580):vx>0?-22:622
+  };
+}
+
+function cast(){
+  if(state!=="playing"||mode!=="fish"||
+     hook||casts<=0)return;
+
+  hook={x:x+30,y:100,v:250,caught:null};
+  casts--;
+}
+
+function fishing(dt){
+  items.forEach((a,i)=>{
+    a.x+=a.vx*dt;
+    if(a.x< -32||a.x>632)items[i]=makeFish(i);
+  });
+
+  if(!hook)return;
+
+  hook.y+=hook.v*dt;
+
+  if(hook.v>0){
+    const i=items.findIndex(a=>
+      Math.abs(a.x-hook.x)<23&&
+      Math.abs(a.y-hook.y)<15
+    );
+
+    if(i>=0){
+      hook.caught=items[i].k;
+      items[i]=makeFish(i);
+      hook.v=-320;
+    }
+
+    if(hook.y>390)hook.v=-320;
+
+  }else if(hook.y<=100){
+    const k=hook.caught;
+    hook=null;
+
+    if(k!==null){
+      records.collection[k]++;
+      score+=values[k];
+
+      const jokes=[
+        "Reviewer 2 requests more fish.",
+        "Every model deserves a good catch.",
+        "Muffin has accepted your paper.",
+        "Gradient descent, but underwater."
+      ];
+
+      $("message").textContent=k===6
+        ?jokes[Math.floor(Math.random()*jokes.length)]
+        :k===5?"A boot? Seriously?"
+        :names[k]+" +"+values[k];
+
+      burst(x,100,"#89e8dc");
+    }else{
+      $("message").textContent="Empty hook. Try again!";
+    }
+
+    if(!casts)finish();
+  }
+}
+
+function update(dt){
+  time+=dt;
+
+  const direction=Number(keys.has("right"))-
+    Number(keys.has("left"));
+
+  const speed=365+165*(1-Math.exp(-time/110));
+
+  if(!hook){
+    const wind=mode==="star"&&time>120
+      ?42*Math.sin(time*2.2):0;
+
+    if(direction)target=x+direction*speed;
+    else target=clamp(target+wind*dt,44,556);
+
+    const desired=clamp((target-x)*14,-speed,speed);
+
+    velocity+=(desired-velocity)*(1-Math.exp(-dt*18));
+    x=clamp(x+velocity*dt,44,556);
+
+    if(direction)target=x;
+
+    if(Math.abs(velocity)>190&&Math.random()<dt*20){
+      burst(x-Math.sign(velocity)*36,
+        mode==="star"?335:112,"#bffaff",2);
+    }
+  }
+
+  if(mode==="star")starfall(dt);
+  else fishing(dt);
+
+  $("score").textContent=score+" pts";
+
+  $("timer").textContent=mode==="star"
+    ?Math.floor(time/60)+":"+
+      String(Math.floor(time%60)).padStart(2,"0")
+    :casts+" casts";
+
+  $("lives").textContent=mode==="star"
+    ?"❤️".repeat(Math.max(0,lives))
+    :"🎣 Fishing";
+}
+
+function circle(x,y,r,color){
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fill();
+}
+
+function polygon(color,...p){
+  ctx.fillStyle=color;
+  ctx.beginPath();
+  for(let i=0;i<p.length;i+=2){
+    ctx.lineTo(p[i],p[i+1]);
+  }
+  ctx.closePath();
+  ctx.fill();
+}
+
+function text(str,x,y,size=24){
+  ctx.fillStyle="#fff1cd";
+  ctx.font="bold "+size+"px system-ui";
+  ctx.textAlign="center";
+  ctx.fillText(str,x,y);
+}
+
+function scenery(){
+  const t=reduced?0:clock;
+
+  const palettes=[
+    ["#67a4d6","#ffdab1","#407d9b"],
+    ["#a05e۹۶","#ffae72","#815084"],
+    ["#483575","#cc85b5","#4f4989"],
+    ["#10153b","#8765aa","#344079"],
+    ["#122344","#3db5a5","#235087"],
+    ["#2a1746","#ab65b3","#463466"],
+    ["#23263e","#8089ad","#284468"],
+    ["#321054","#f275b4","#5c3596"]
+  ];
+
+  palettes[1][0]="#a05e96";
+
+  let stage=mode==="star"&&state!=="menu"
+    ?[30,60,90,120,180,240,300,360]
+      .findIndex(n=>time%360<n):0;
+
+  if(stage===0&&night)stage=3;
+
+  const [a,b,d]=palettes[stage];
+
+  const bg=ctx.createLinearGradient(0,0,0,400);
+  bg.addColorStop(0,a);
+  bg.addColorStop(.24,b);
+  bg.addColorStop(.26,d);
+  bg.addColorStop(1,"#0b1b3b");
+
+  ctx.fillStyle=bg;
+  ctx.fillRect(0,0,600,400);
+
+  if(stage>=2){
+    for(let i=0;i<75;i++){
+      circle(i*131%600,i*i%90,1,"#ffffffbb");
+    }
+  }
+
+  if(stage===4||stage===7){
+    for(let i=0;i<100;i++){
+      ctx.fillStyle="#84ffe640";
+      ctx.fillRect(i*6,20+Math.sin(t+i*.1)*18,5,36);
+    }
+  }
+
+  circle(463,50,33,"#ffe7af33");
+  circle(463,50,22,"#ffe1a5");
+
+  for(let i=0;i<4;i++){
+    const q=(t*5+i*190)%800-100;
+    ctx.fillStyle="#ffffff30";
+    ctx.beginPath();
+    ctx.ellipse(q,30+i*8,60,7,0,0,7);
+    ctx.fill();
+  }
+
+  for(let i=0;i<13;i++){
+    polygon("#35315e",
+      i*60-70,101,
+      i*60,48+i*31%35,
+      i*60+90,101);
+  }
+
+  for(let i=0;i<110;i++){
+    ctx.fillStyle=i%4?"#bef6ff35":"#ffdc9b77";
+    ctx.fillRect(
+      (i%4?i*97%600:428+i%45)+
+      Math.sin(t*2+i)*6,
+      104+i*71%290,
+      10+i%32,1.7);
+  }
+
+  if(stage===6){
+    ctx.strokeStyle="#c5e5ff66";
+
+    for(let i=0;i<85;i++){
+      const y=(i*61+t*230)%400;
+      ctx.beginPath();
+      ctx.moveTo(i*127%600,y);
+      ctx.lineTo(i*127%600-5,y+12);
+      ctx.stroke();
+    }
+  }
+}
+
+function boat(){
+  const y=state==="menu"?225:mode==="star"?323:97;
+
+  ctx.save();
+  ctx.translate(x,y+(reduced?0:Math.sin(clock*3)*2));
+
+  if(state==="menu")ctx.scale(1.65,1.65);
+
+  if(!reduced)ctx.rotate(velocity*.00024);
+
+  if(mode==="star"||state==="menu"){
+    polygon("#fff2cf",-6,-59,-6,-6,-34,-6);
+    polygon("#ef9bad",-2,-45,-2,-6,27,-6);
+    polygon("#ffbf65",-5,-62,
+      17,-58+Math.sin(clock*5)*3,-5,-51);
+  }
+
+  if(record&&!reduced){
+    ctx.translate(0,-12*Math.abs(Math.sin(clock*5)));
+  }
+
+  circle(15,-13,12,"#17142c");
+
+  polygon("#17142c",
+    4,-14,3,-30,15,-21,27,-30,26,-12);
+
+  circle(10,-14,1.7,"#ffdda0");
+  circle(20,-14,1.7,"#ffdda0");
+
+  if(mode==="star"){
+    polygon("#fff4de",6,-22,3,-32,
+      15,-29,27,-32,24,-22);
+  }
+
+  polygon("#ed8b4d",-43,0,43,0,28,14,-27,14);
+
+  ctx.fillStyle="#ffdbac";
+  ctx.fillRect(-42,0,84,3);
+
+  if(time<shield||time<immune){
+    circle(0,-18,47,"#90ffff35");
+  }
+
+  ctx.restore();
+}
+
+function draw(){
+  scenery();
+
+  if(state!=="menu"){
+    items.forEach(a=>{
+      if(mode==="fish"){
+        text(icons[a.k],a.x,a.y,27);
+      }else{
+        const symbol={
+          star:"⭐",shoot:"🌟",gold:"🐠",
+          rock:"🪨",heart:"❤️",shield:"🛡️",
+          magnet:"🧲",slow:"⏳"
+        }[a.type];
+
+        if(["star","shoot"].includes(a.type)){
+          for(let j=1;j<6;j++){
+            circle(a.x-j*a.drift*6,
+              a.y-j*6,3-j*.4,"#ffda7477");
+          }
+        }
+
+        text(symbol,a.x,a.y,27);
+      }
+    });
+  }
+
+  if(hook){
+    ctx.strokeStyle="#fff0bf";
+    ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(x+16,80);
+    ctx.lineTo(hook.x,hook.y);
+    ctx.stroke();
+
+    text(hook.caught===null?"J":icons[hook.caught],
+      hook.x,hook.y,20);
+  }
+
+  boat();
+
+  particles.forEach(p=>circle(p.x,p.y,3,p.color));
+
+  if(state==="menu"){
+    text("✦   MUFFIN’S LAKE   ✦",300,330,22);
+  }
+
+  if(state==="over"||state==="paused"){
+    ctx.fillStyle="#10122dcc";
+    ctx.fillRect(0,150,600,90);
+
+    text(state==="paused"?"Paused":
+      record?"Personal best!":"Back at the dock",
+      300,188,30);
+
+    text(score+" points",300,218,20);
+  }
+}
+
+function frame(now){
+  const dt=Math.min(.08,(now-last)/1000);
+  last=now;
+
+  if(state!=="paused")clock+=dt;
+
+  if(state==="playing")update(dt);
+
+  particles=particles.filter(p=>{
+    p.x+=p.vx*dt;
+    p.y+=p.vy*dt;
+    p.vy+=410*dt;
+    p.life-=dt;
+    return p.life>0;
+  });
+
+  draw();
+  requestAnimationFrame(frame);
+}
+
+$("star").onclick=()=>start("star");
+$("fish").onclick=()=>start("fish");
+
+$("action").onclick=()=>mode==="star"?pause():cast();
+
+$("pause").onclick=pause;
+
+$("again").onclick=()=>{
+  if(state==="paused")pause();
+  else start(mode);
+};
+
+$("home").onclick=()=>{
+  if(state==="paused")finish();
+  display("menu");
+  x=target=300;
+  velocity=0;
+  items=[];
+  hook=null;
+  time=0;
+  record=false;
+  mode="star";
+  shield=immune=0;
+  $("score").textContent="Personal records saved";
+  $("timer").textContent="";
+  $("lives").textContent="";
+  $("intro").textContent="Choose your adventure.";
+  $("message").textContent="Muffin is ready.";
+};
+
+function steer(e){
+  if(state!=="playing"||hook)return;
+  const r=canvas.getBoundingClientRect();
+  target=clamp((e.clientX-r.left)*600/r.width,44,556);
+}
+
+canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);
+  steer(e);
+};
+
+canvas.onpointermove=e=>{
+  if(canvas.hasPointerCapture(e.pointerId))steer(e);
+};
+
+for(const k of ["left","right"]){
+  $(k).onpointerdown=e=>{
+    $(k).setPointerCapture(e.pointerId);
+    keys.add(k);
+    target=x+(k==="left"?-45:45);
+  };
+
+  $(k).onlostpointercapture=()=>keys.delete(k);
+}
+
+const dirs={
+  ArrowLeft:"left",
+  ArrowRight:"right",
+  a:"left",d:"right"
+};
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    $("close").click();
+    return;
+  }
+
+  if(e.key==="p"&&!e.repeat)pause();
+
+  if(state!=="playing")return;
+
+  if(dirs[e.key]){
+    e.preventDefault();
+    keys.add(dirs[e.key]);
+  }
+
+  if(e.code==="Space"&&mode==="fish"){
+    e.preventDefault();
+    if(!e.repeat)cast();
+  }
+});
+
+document.addEventListener("keyup",e=>{
+  keys.delete(dirs[e.key]);
+});
+
+window.addEventListener("blur",()=>{
+  if(state==="playing")pause();
+});
+
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden&&state==="playing")pause();
+});
+
+$("close").onclick=()=>{
+  if(state==="playing"||state==="paused")finish();
+
+  if(parent!==window){
+    parent.postMessage("closeMoonlake",location.origin);
+  }else if(location.protocol==="file:"){
+    $("home").click();
+  }else{
+    location.href="/#contact";
+  }
+};
+
+if(location.protocol==="file:")$("offline").hidden=true;
+
+let last=performance.now();
+
+board();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
