@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1">
+
+  <title>IndicKLAR — Divyansh Pathak</title>
+
+  <meta
+    name="description"
+    content="Evaluating multilingual factual recall and knowledge consistency across Indian languages and code-mixed inputs.">
+
+  <meta property="og:title" content="IndicKLAR">
+
+  <meta
+    property="og:image"
+    content="https://tituatgithub.github.io/night.webp">
+
+  <link rel="icon" href="../assets/favicon.svg">
+
+  <link rel="stylesheet" href="../style.css">
+
+  <script src="../theme.js"></script>
+
+</head>
+
+<body data-source="publications/indicklar.html">
+
+  <a class="skip" href="#main">
+    Skip to content
+  </a>
+
+  <header class="site-header" id="top">
+
+    <div class="wrap">
+
+      <a class="brand" href="../index.html">
+        <span aria-hidden="true">द</span>
+        Divyansh
+      </a>
+
+      <div class="header-controls">
+
+        <nav aria-label="Main navigation">
+
+          <a href="../index.html#publications">
+            Publications
+          </a>
+
+          <a href="../index.html#research">
+            Research
+          </a>
+
+          <a href="../index.html#projects">
+            Projects
+          </a>
+
+          <a href="../index.html#contact">
+            Contact
+          </a>
+
+        </nav>
+
+        <a class="cv" href="../cv.pdf">
+          Résumé
+        </a>
+
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Dark mode"
+          data-theme-toggle
+          aria-pressed="false"
+          hidden>
+
+          <span aria-hidden="true"></span>
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main id="main" class="wrap">
+
+    <article class="project-article">
+
+      <a
+        class="read-link"
+        href="../index.html#publications">
+
+        ← Publications
+
+      </a>
+
+      <header>
+
+        <p class="eyebrow">
+          Findings of EMNLP 2026
+        </p>
+
+        <h1>IndicKLAR</h1>
+
+        <p class="lead">
+          Evaluating Cross-lingual Knowledge
+          Consistency in Code-Mixed vis-a-vis
+          Indian Languages using IndicKLAR
+        </p>
+
+        <p class="muted">
+          Debajyoti Mazumder,
+          <strong>Divyansh Pathak</strong>,
+          Prashant Kodali, Aditya Joshi,
+          Akshay Agarwal and Jasabanta Patro
+        </p>
+
+        <div class="links">
+
+          <a href="https://aclanthology.org/2026.findings-emnlp.1655/">
+            Paper ↗
+          </a>
+
+          <a href="https://github.com/debajyotimaz/IndicKLAR_EMNLP_2026">
+            Code ↗
+          </a>
+
+          <button
+            class="cite-button"
+            data-cite="indicklar"
+            type="button">
+
+            Copy BibTeX
+
+          </button>
+
+        </div>
+
+      </header>
+
+      <section>
+
+        <h2>
+          Does knowledge depend on the language?
+        </h2>
+
+        <p>
+          A language model can correctly answer a
+          factual question in English and struggle
+          with an equivalent question in another
+          language. We wanted to understand how
+          consistently this happens across Indian
+          languages and whether code-mixing changes
+          the outcome.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>One fact, three questions</h2>
+
+        <p>
+          Switch between the language variants
+          below. The wording changes, but the
+          factual information required to answer
+          remains the same.
+        </p>
+
+        <div class="demo"></div>
+
+      </section>
+
+      <section>
+
+        <h2>Building IndicKLAR</h2>
+
+        <p>
+          We extended the KLAR-CLC benchmark to
+          cover 18 of India's 22 scheduled languages.
+          We also constructed code-mixed variants
+          for 11 language pairs.
+        </p>
+
+        <p>
+          Native speakers verified the monolingual
+          and code-mixed questions, allowing us to
+          compare factual recall across equivalent
+          inputs.
+        </p>
+
+        <div class="demo">
+
+          <p class="eyebrow">
+            Benchmark coverage
+          </p>
+
+          <h3 style="margin-top:1rem">
+            18 Indian languages
+          </h3>
+
+          <p>
+            11 code-mixed language pairs
+          </p>
+
+          <p>
+            9 open-weight language models
+          </p>
+
+        </div>
+
+      </section>
+
+      <section>
+
+        <h2>What we found</h2>
+
+        <p>
+          The performance difference between
+          native-language and English questions
+          could reach approximately 50 percentage
+          points.
+        </p>
+
+        <p>
+          Code-mixed questions substantially
+          narrowed this difference, bringing
+          performance within approximately five
+          percentage points of English.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>Translate-in-Thought</h2>
+
+        <p>
+          We explored whether prompting could
+          recover some of this knowledge without
+          changing model parameters.
+        </p>
+
+        <p>
+          Translate-in-Thought asks the model to
+          reformulate the question internally and
+          return only its final answer.
+        </p>
+
+        <p>
+          My thesis write-up explores this
+          behaviour through logit-lens analysis
+          and correct-answer token ranks.
+        </p>
+
+        <a
+          class="read-link"
+          href="../projects/codemix-as-a-bridge.html">
+
+          Explore CodeMix as a Bridge →
+
+        </a>
+
+      </section>
+
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+
+    <div class="wrap">
+
+      <span>Divyansh Pathak</span>
+
+      <a href="../index.html#publications">
+        Back to publications
+      </a>
+
+    </div>
+
+  </footer>
+
+  <script src="../edit.js"></script>
+
+</body>
+
+</html>
