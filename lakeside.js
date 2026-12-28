@@ -210,10 +210,10 @@
 
     contact.innerHTML = `
 
-      <h3>Let's talk language.</h3>
+      <h3>Let's talk.</h3>
 
       <p>
-        I’m currently pursuing a BS–MS in Data Science
+        I’m currently pursuing a BS-MS in Data Science
         and Engineering at IISER Bhopal, advised by
         Dr. Sundaram Muthu at the RPEI Lab.
       </p>
