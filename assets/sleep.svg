@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64"
+     width="64"
+     height="64">
+
+  <rect
+    width="64"
+    height="64"
+    rx="15"
+    fill="#17132e"/>
+
+  <!-- Sleeping cat -->
+
+  <path
+    d="M10 22
+       L21 30
+       H36
+       L48 22
+       V44
+       Q47 55 29 55
+       Q10 55 10 44Z"
+    fill="#cbb1ff"
+    stroke="#f4dcff"
+    stroke-width="2"/>
+
+  <!-- Inner ears -->
+
+  <path
+    d="M14 28L20 32L14 35
+       M44 28L38 32L44 35"
+    fill="#f6a9b7"/>
+
+  <!-- Closed eyes -->
+
+  <path
+    d="M16 39Q21 44 26 39
+       M32 39Q37 44 42 39"
+    stroke="#211837"
+    stroke-width="2.8"
+    stroke-linecap="round"
+    fill="none"/>
+
+  <!-- Nose -->
+
+  <path
+    d="M26 45H32L29 48Z"
+    fill="#a65879"/>
+
+  <!-- Zzz -->
+
+  <path
+    d="M35 7H47L35 18H47"
+    fill="none"
+    stroke="#ffcf91"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"/>
+
+  <path
+    d="M50 4H57L50 11H57"
+    fill="none"
+    stroke="#ffcf91"
+    stroke-width="2"/>
+
+</svg>
