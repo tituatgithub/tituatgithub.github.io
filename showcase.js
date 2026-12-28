@@ -637,6 +637,476 @@
   // ARTICLE ENHANCEMENTS
   // ==========================================
 
+  // ==========================================
+  // ADDITIONAL PORTFOLIO PROJECTS
+  // ==========================================
+
+  const additions = [
+
+    // ========================================
+    // T2 & BAYMAX
+    // ========================================
+
+    {
+      slug: "t2-baymax",
+
+      title: "T2 & Baymax 3.0",
+
+      topic: "Conversational AI",
+
+      summary:
+        "Two ways to give a chatbot a personality, from handwritten replies to a persona prompt for Llama 3.2.",
+
+      tags:
+        "titu bot chatbot pytorch llama gradio persona nlp conversational ai",
+
+      art: `
+
+        <path
+          fill="${mint}"
+          d="
+            M52 36
+            h152
+            q14 0 14 14
+            v40
+            q0 14-14 14
+            H102
+            l-28 21
+            v-21
+            H52
+            q-14 0-14-14
+            V50
+            q0-14 14-14
+          "/>
+
+        <path
+          fill="${lilac}"
+          d="
+            M155 78
+            h151
+            q14 0 14 14
+            v35
+            q0 14-14 14
+            h-19
+            v20
+            l-28-20
+            H155
+            q-14 0-14-14
+            V92
+            q0-14 14-14
+          "/>
+
+        <path
+          d="M65 58h114 M65 80h50"
+          stroke="#244358"
+          stroke-width="7"
+          stroke-linecap="round"/>
+
+        ${repeat(3, i =>
+
+          dot(
+            205 + i * 26,
+            110,
+            6,
+            "#392d60"
+          )
+
+        )}
+
+      `,
+
+      options: [
+
+        [
+          "Baymax 3.0",
+
+          "Write a greeting and a set of possible replies. The bot picks from replies associated with the predicted intent."
+        ],
+
+        [
+          "T2",
+
+          "Describe the character in a prompt. Llama generates a fresh reply in that voice."
+        ]
+
+      ],
+
+      note:
+        "Compare the two chatbot designs. No language model runs on this page."
+
+    },
+
+    // ========================================
+    // DATA GUARDIAN
+    // ========================================
+
+    {
+
+      slug: "data-guardian",
+
+      title: "Data Guardian",
+
+      topic: "Browser privacy",
+
+      summary:
+        "A Chrome extension that explains which tracking signals contributed to a page’s privacy rating.",
+
+      tags:
+        "extension trackers easyprivacy disconnect chrome mcp gradio privacy",
+
+      art: `
+
+        <rect
+          x="48"
+          y="27"
+          width="232"
+          height="126"
+          rx="13"
+          fill="#302952"
+          stroke="${lilac}"
+          stroke-width="2"/>
+
+        ${repeat(3, i =>
+
+          dot(
+            66 + 14 * i,
+            43,
+            4,
+            [gold, lilac, mint][i]
+          )
+
+        )}
+
+        ${repeat(3, i => `
+
+          <rect
+            x="70"
+            y="${69 + i * 26}"
+            width="${109 - i * 17}"
+            height="7"
+            rx="3"
+            fill="${lilac}"/>
+
+        `)}
+
+        <path
+          d="
+            M254 48
+            l51 17
+            q0 69-51 94
+            -51-25-51-94
+            Z
+          "
+          fill="${mint}"/>
+
+        <path
+          d="M230 100l17 17 32-36"
+          fill="none"
+          stroke="#19394c"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+
+      `,
+
+      options: [
+
+        [
+          "Domain match",
+
+          "A requested domain appears on a tracker list. This identifies a possible tracker."
+        ],
+
+        [
+          "Page signal",
+
+          "A tiny embedded image may be a tracking pixel. Its size alone cannot establish its purpose."
+        ]
+
+      ],
+
+      note:
+        "Illustrative signals only. This page does not scan your browser."
+
+    },
+
+    // ========================================
+    // FIRSTSTEPS AI
+    // ========================================
+
+    {
+
+      slug: "firststeps-ai",
+
+      title: "FirstSteps AI",
+
+      topic: "Multimodal learning · Team Muffin",
+
+      summary:
+        "A research prototype that pairs infant cry audio or a skin photo with a specialist classifier and MedGemma.",
+
+      tags:
+        "firststeps-ai first steps baby audio image resnet18 medgemma healthcare computer vision",
+
+      art: `
+
+        ${repeat(15, i => {
+
+          const h =
+            9 +
+            Math.abs(
+              Math.sin(i * .73)
+            ) *
+            Math.min(i, 14 - i) * 12;
+
+          return `
+
+            <rect
+              x="${31 + 7 * i}"
+              y="${90 - h / 2}"
+              width="4"
+              height="${h}"
+              rx="2"
+              fill="${mint}"/>
+
+          `;
+
+        })}
+
+        ${line("M139 90H223")}
+
+        ${dot(181, 90, 15, gold)}
+
+        <rect
+          x="226"
+          y="48"
+          width="99"
+          height="84"
+          rx="12"
+          stroke="${lilac}"
+          stroke-width="3"
+          fill="#322950"/>
+
+        ${dot(299, 69, 9, gold)}
+
+        <path
+          d="
+            M235 121
+            l28-43
+            21 29
+            12-14
+            21 28
+            Z
+          "
+          fill="${lilac}"/>
+
+      `,
+
+      options: [
+
+        [
+          "Cry audio",
+
+          "A mel spectrogram feeds the cry classifiers. MedGemma receives a waveform plot, audio features and class probabilities."
+        ],
+
+        [
+          "Skin photo",
+
+          "A ResNet18 classifier estimates probabilities across seven categories. MedGemma receives the photo and those estimates."
+        ]
+
+      ],
+
+      note:
+        "Research prototype only. No uploads or medical assessments here."
+
+    }
+
+  ];
+
+  // ==========================================
+  // REGISTER THE NEW PROJECTS
+  // ==========================================
+
+  const firstNew = catalog.length;
+
+  const gallery = $("#projects .gallery");
+
+  additions.forEach((p, i) => {
+
+    const url =
+      "/projects/" + p.slug + ".html";
+
+    catalog.push([url, p.title]);
+
+    // Shared illustration for gallery and article
+
+    p.cover = `
+
+      <svg
+        viewBox="0 0 360 180"
+        aria-hidden="true">
+
+        <g class="glint">
+
+          ${p.art}
+
+        </g>
+
+      </svg>
+
+    `;
+
+    // Only add cards on the homepage
+
+    if (!gallery) return;
+
+    gallery.insertAdjacentHTML(
+
+      "beforeend",
+
+      `
+
+      <article class="entry">
+
+        <a
+          class="cover-link"
+          href="${url}"
+          aria-label="Open ${p.title}">
+
+          <div
+            class="plate"
+            aria-hidden="true">
+
+            ${p.cover}
+
+          </div>
+
+        </a>
+
+        <p class="venue">
+
+          ${p.topic}
+
+        </p>
+
+        <h3
+          style="view-transition-name:post-${p.slug}">
+
+          <a href="${url}">
+
+            ${p.title}
+
+          </a>
+
+        </h3>
+
+        <p>
+
+          ${p.summary}
+
+        </p>
+
+        <div class="links">
+
+          <a href="${url}">
+
+            Read more →
+
+          </a>
+
+        </div>
+
+      </article>
+
+      `
+
+    );
+
+  });
+
+  // ==========================================
+  // SEARCH AND INTERACTIVE ARTICLE DEMOS
+  // ==========================================
+
+  queueMicrotask(() => {
+
+    // Add keywords to the existing search
+
+    additions.forEach((p, i) => {
+
+      keywords[firstNew + i] = p.tags;
+
+    });
+
+    const p = additions[index - firstNew];
+
+    const demo =
+      article?.querySelector(".demo");
+
+    if (!p || !demo) return;
+
+    // Replace the empty illustration with
+    // the corresponding project artwork
+
+    demo.querySelector(".plate").innerHTML =
+      p.cover;
+
+    demo.querySelector("small").textContent =
+      p.note;
+
+    const group =
+      demo.querySelector(".choices");
+
+    // Create interactive choices
+
+    for (const [
+      labelText,
+      explanation
+    ] of p.options) {
+
+      const btn =
+        document.createElement("button");
+
+      btn.type = "button";
+
+      btn.textContent = labelText;
+
+      btn.onclick = () => {
+
+        for (const b of group.children) {
+
+          b.setAttribute(
+
+            "aria-pressed",
+
+            String(b === btn)
+
+          );
+
+        }
+
+        demo.querySelector(
+          "output"
+        ).textContent = explanation;
+
+      };
+
+      group.append(btn);
+
+    }
+
+    // Select the first option automatically
+
+    group.firstElementChild.click();
+
+  });
+
+  // ==========================================
+  // END OF ADDITIONAL PORTFOLIO PROJECTS
+  // ==========================================
+
   const index = catalog.findIndex(
 
     ([url]) => location.pathname === url
