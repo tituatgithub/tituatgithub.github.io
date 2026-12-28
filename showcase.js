@@ -652,7 +652,7 @@
 
     const words = article.innerText
       .trim()
-      .split(/\\s+/)
+      .split(/\s+/)
       .length;
 
     const minutes = Math.max(
