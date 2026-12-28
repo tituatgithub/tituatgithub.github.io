@@ -805,6 +805,8 @@
         loadScript("meteors.js");
 
       }
+      
+      loadScript("lakeside.js");
 
     }
 
