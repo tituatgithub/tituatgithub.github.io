@@ -1,0 +1,804 @@
+/* ==========================================
+   DIVYANSH PATHAK — RESEARCH SHOWCASE
+========================================== */
+
+/* GENERAL */
+
+:root {
+  --card: #fffdf9;
+  --soft: #f6edf8;
+  --shadow: #30204412;
+  --visual: #f1eafa;
+  --visual-ink: #432956;
+}
+
+[data-theme=dark] {
+  --card: #13142c;
+  --soft: #1b1937;
+  --shadow: #00000035;
+  --visual: #1b1b3d;
+  --visual-ink: #e0ceff;
+}
+
+.showcase-button,
+.cite-button,
+.demo button,
+.search-button {
+  font: inherit;
+  cursor: pointer;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  padding: .45rem .85rem;
+  transition: .25s ease;
+}
+
+.showcase-button:hover,
+.cite-button:hover,
+.demo button:hover,
+.search-button:hover {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+
+/* ==========================================
+   SEARCH BUTTON
+========================================== */
+
+.finder {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+.search-button {
+  font-size: .9rem;
+}
+
+.search-button kbd {
+  margin-left: .7rem;
+  border: 1px solid var(--line);
+  padding: .1rem .4rem;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+/* ==========================================
+   PUBLICATIONS
+========================================== */
+
+#publications,
+#projects {
+  display: block;
+}
+
+#publications {
+  padding-top: 2rem;
+}
+
+#publications h2,
+#projects h2 {
+  margin-bottom: 2rem;
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: 29% minmax(0,1fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+.paper > div + div {
+  margin: 0;
+}
+
+.paper-copy > * + * {
+  margin-top: .85rem;
+}
+
+.paper h3 {
+  font-size: clamp(1.4rem,2vw,1.8rem);
+}
+
+.paper summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.paper details p {
+  margin-top: .65rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--accent);
+}
+
+.paper details[open] p {
+  animation: showDetail .3s ease;
+}
+
+@keyframes showDetail {
+
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+.read-link {
+  display: inline-block;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.cite-button {
+  font-size: .85rem;
+  font-weight: 550;
+}
+
+.paper .links {
+  gap: 1rem;
+}
+
+/* ==========================================
+   RESEARCH TIMELINE
+========================================== */
+
+.journey {
+  position: relative;
+
+  border-left: 2px solid var(--line);
+
+  padding-left: 2rem;
+}
+
+.journey::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: -2px;
+
+  width: 2px;
+
+  height: var(--trace,100%);
+
+  background: var(--accent);
+
+  transition: height .12s linear;
+}
+
+.journey .entry {
+  position: relative;
+}
+
+.journey .entry::before {
+  content: "";
+
+  position: absolute;
+
+  width: 14px;
+  height: 14px;
+
+  left: calc(-2rem - 8px);
+  top: .28rem;
+
+  background: var(--accent);
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 0 5px var(--paper);
+}
+
+.journey .entry + .entry::before {
+  top: 2.28rem;
+
+  animation:
+    researchPulse 2.5s infinite alternate;
+}
+
+@keyframes researchPulse {
+
+  from {
+    box-shadow: 0 0 0 3px var(--paper);
+  }
+
+  to {
+    box-shadow:
+      0 0 0 7px var(--line);
+  }
+
+}
+
+/* ==========================================
+   PROJECT GALLERY
+========================================== */
+
+.gallery {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2,minmax(0,1fr));
+
+  gap: 1.7rem;
+}
+
+.gallery .entry {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+
+  padding: 0 0 1.5rem;
+
+  border: 1px solid var(--line);
+
+  border-radius: 1rem;
+
+  overflow: hidden;
+
+  background: var(--card);
+
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.gallery .entry:hover,
+.gallery .entry:focus-within {
+  transform: translateY(-5px);
+
+  border-color: var(--accent);
+
+  box-shadow:
+    0 15px 35px var(--shadow);
+}
+
+.gallery .entry > :not(.plate) {
+  margin-inline: 1.4rem;
+}
+
+.gallery .entry .venue {
+  margin-top: 1.35rem;
+}
+
+.gallery .entry h3 {
+  font-size: 1.6rem;
+}
+
+.gallery .entry .links {
+  margin-top: auto;
+
+  padding-top: 1.2rem;
+}
+
+/* ==========================================
+   ILLUSTRATED COVERS
+========================================== */
+
+.plate {
+  position: relative;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 75% 0%,
+      #493e79,
+      transparent 75%
+    ),
+    linear-gradient(
+      135deg,
+      #242345,
+      #11122d
+    );
+
+  border-radius: .9rem;
+}
+
+[data-theme=dark] .plate {
+  background:
+    radial-gradient(
+      ellipse at 75% 0%,
+      #3a306a,
+      transparent 70%
+    ),
+    linear-gradient(
+      135deg,
+      #202043,
+      #0e102a
+    );
+}
+
+.plate svg {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  max-height: 240px;
+}
+
+.gallery .plate {
+  border-radius: 0;
+}
+
+.plate .glint {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.entry:hover .glint,
+.entry:focus-within .glint,
+.demo:hover .glint {
+  animation:
+    artworkFloat 1.8s ease-in-out
+    infinite alternate;
+}
+
+@keyframes artworkFloat {
+
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-5px);
+
+    filter:
+      drop-shadow(0 0 6px #d3b2ff75);
+  }
+
+}
+
+.plate .connection {
+  stroke-dasharray: 5 6;
+
+  animation:
+    connectionFlow 8s linear infinite;
+}
+
+@keyframes connectionFlow {
+
+  to {
+    stroke-dashoffset: -110;
+  }
+
+}
+
+.plate .twinkle {
+  animation: artStar 3s infinite alternate;
+}
+
+@keyframes artStar {
+
+  from {
+    opacity: .2;
+  }
+
+  to {
+    opacity: .9;
+  }
+
+}
+
+/* ==========================================
+   INDIVIDUAL PROJECT ARTICLES
+========================================== */
+
+.project-article {
+  padding-top: 3.5rem;
+}
+
+.project-article header > * + * {
+  margin-top: .9rem;
+}
+
+.project-article section p + p {
+  margin-top: 1rem;
+}
+
+.project-article header .links {
+  margin-top: 1.2rem;
+}
+
+.minutes {
+  display: block;
+
+  font-size: .85rem;
+
+  color: var(--accent);
+
+  margin-top: 1rem;
+
+  font-family:
+    ui-monospace,
+    monospace;
+}
+
+.project-article figure {
+  transition:
+    border-color .3s,
+    transform .3s;
+}
+
+.project-article figure:hover {
+  border-color: var(--accent);
+}
+
+/* ==========================================
+   INTERACTIVE DEMONSTRATIONS
+========================================== */
+
+.demo {
+  margin: 1.7rem 0;
+
+  padding: 1rem;
+
+  border: 1px solid var(--line);
+
+  border-radius: 1rem;
+
+  background: var(--card);
+}
+
+.demo .plate {
+  margin-bottom: 1.1rem;
+}
+
+.demo button {
+  margin: .3rem .45rem .3rem 0;
+
+  font-size: .9rem;
+}
+
+.demo button[aria-pressed=true] {
+  background: var(--button);
+  color: var(--label);
+  border-color: var(--button);
+}
+
+.demo input[type=range] {
+  display: block;
+
+  width: 100%;
+
+  margin: 1rem 0;
+
+  accent-color: var(--accent);
+
+  cursor: pointer;
+}
+
+.demo output {
+  display: block;
+
+  font-size: 1.1rem;
+  font-weight: 600;
+
+  color: var(--ink);
+
+  margin: .85rem 0;
+
+  line-height: 1.65;
+}
+
+.demo small {
+  display: block;
+
+  color: var(--body);
+
+  font-size: .85rem;
+
+  line-height: 1.6;
+}
+
+.demo mark {
+  padding: .08em .22em;
+
+  border-radius: .25rem;
+
+  background: #ffcb92;
+
+  color: #281b38;
+}
+
+.demo .bowl {
+  transition: transform .9s ease-in-out;
+}
+
+.demo.go .bowl {
+  transform: translateX(146px);
+}
+
+/* ==========================================
+   ARTICLE NAVIGATION
+========================================== */
+
+.bookend {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 1.5rem;
+
+  margin-top: 3.5rem;
+
+  padding-top: 1.5rem;
+
+  border-top: 1px solid var(--line);
+}
+
+.bookend a {
+  max-width: 47%;
+
+  font-size: .95rem;
+
+  font-weight: 600;
+
+  color: var(--accent);
+
+  transition: transform .25s;
+}
+
+.bookend a:last-child {
+  text-align: right;
+}
+
+.bookend a:first-child:hover {
+  transform: translateX(-4px);
+}
+
+.bookend a:last-child:hover {
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   PORTFOLIO SEARCH
+========================================== */
+
+.booksearch {
+  width: min(92%,35rem);
+
+  max-height: 80vh;
+
+  overflow: auto;
+
+  background: var(--paper);
+
+  color: var(--ink);
+
+  border: 1px solid var(--line);
+
+  padding: 1.5rem;
+
+  border-radius: 1.2rem;
+
+  box-shadow:
+    0 22px 80px #0004;
+}
+
+.booksearch[open] {
+  animation: showDetail .25s ease;
+}
+
+.booksearch::backdrop {
+  background: #0a0a20a8;
+
+  backdrop-filter: blur(7px);
+}
+
+.booksearch input {
+  width: 100%;
+
+  font: inherit;
+
+  padding: .8rem 1rem;
+
+  margin: 1rem 0;
+
+  border-radius: .65rem;
+
+  border: 1px solid var(--line);
+
+  background: var(--soft);
+
+  color: var(--ink);
+}
+
+.booksearch button {
+  float: right;
+
+  background: none;
+
+  color: var(--accent);
+
+  border: 0;
+
+  cursor: pointer;
+
+  font: inherit;
+}
+
+.booksearch a {
+  display: block;
+
+  padding: .75rem;
+
+  border-radius: .6rem;
+
+  font-weight: 500;
+}
+
+.booksearch a:hover {
+  background: var(--soft);
+
+  text-decoration: none;
+}
+
+/* ==========================================
+   ILLUSTRATED CONTACT AND FOOTER
+========================================== */
+
+#contact {
+  border-bottom: none;
+}
+
+.shore {
+  position: relative;
+
+  overflow: hidden;
+
+  height: clamp(160px,20vw,340px);
+
+  background:
+    linear-gradient(
+      var(--paper),
+      transparent 45%
+    ),
+    url("/day.webp")
+    center 54% / cover;
+
+  isolation: isolate;
+}
+
+[data-theme=dark] .shore {
+  background-image:
+    linear-gradient(
+      var(--paper),
+      transparent 45%
+    ),
+    url("/night.webp");
+}
+
+.shore button {
+  position: absolute;
+
+  left: 35%;
+  top: 48%;
+
+  font-size: 2rem;
+
+  background: none;
+
+  border: 0;
+
+  cursor: pointer;
+
+  animation:
+    boatFloat 3s ease-in-out
+    infinite alternate;
+}
+
+@keyframes boatFloat {
+
+  from {
+    transform:
+      translateY(0)
+      rotate(-3deg);
+  }
+
+  to {
+    transform:
+      translateY(-6px)
+      rotate(4deg);
+  }
+
+}
+
+body:has(.shore) .site-footer::after {
+  display: none;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+========================================== */
+
+@media(max-width:54rem) {
+
+  .paper {
+    grid-template-columns: 1fr;
+
+    gap: 1.2rem;
+  }
+
+  .paper .plate svg {
+    max-height: 200px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+
+    gap: 1.4rem;
+  }
+
+  .gallery .entry:hover {
+    transform: none;
+  }
+
+  .journey {
+    padding-left: 1.5rem;
+  }
+
+  .journey .entry::before {
+    left: calc(-1.5rem - 8px);
+  }
+
+  .bookend {
+    font-size: .88rem;
+
+    gap: .8rem;
+  }
+
+  .demo {
+    padding: .8rem;
+  }
+
+  .demo output {
+    font-size: 1rem;
+  }
+
+  .shore {
+    height: 190px;
+  }
+
+  .finder {
+    margin-top: 1.5rem;
+  }
+
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media(prefers-reduced-motion:reduce) {
+
+  .journey::before {
+    height: 100%;
+  }
+
+  .plate *,
+  .gallery *,
+  .shore *,
+  .demo *,
+  .bookend *,
+  .journey * {
+    animation: none !important;
+
+    transition: none !important;
+  }
+
+}
+
+/* END OF SHOWCASE.CSS */
