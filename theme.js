@@ -1,15 +1,12 @@
 (() => {
 
   // ==========================================
-  // DIVYANSH PATHAK — SHARED WEBSITE LOADER
+  // DIVYANSH PATHAK — WEBSITE LOADER
   // ==========================================
 
   const base = new URL(
-
     ".",
-
     document.currentScript.src
-
   );
 
   const root = document.documentElement;
@@ -17,10 +14,8 @@
   const storageKey =
     "divyansh-portfolio-theme";
 
-  const systemTheme = matchMedia(
-
+  const systemTheme = window.matchMedia(
     "(prefers-color-scheme: dark)"
-
   );
 
   let preferredTheme;
@@ -39,11 +34,8 @@
   function currentTheme() {
 
     if (
-
       preferredTheme === "light" ||
-
       preferredTheme === "dark"
-
     ) {
 
       return preferredTheme;
@@ -51,9 +43,7 @@
     }
 
     return systemTheme.matches
-
       ? "dark"
-
       : "light";
 
   }
@@ -69,19 +59,14 @@
     root.dataset.theme = theme;
 
     document.querySelectorAll(
-
       "[data-theme-toggle]"
-
     ).forEach(button => {
 
       button.hidden = false;
 
       button.setAttribute(
-
         "aria-pressed",
-
         String(theme === "dark")
-
       );
 
     });
@@ -91,15 +76,12 @@
   applyTheme();
 
   systemTheme.addEventListener(
-
     "change",
-
     applyTheme
-
   );
 
   // ==========================================
-  // STYLESHEET LOADER
+  // SHARED STYLESHEETS
   // ==========================================
 
   function loadCSS(filename) {
@@ -109,7 +91,7 @@
       base
     ).href;
 
-    const existing = Array.from(
+    const exists = Array.from(
 
       document.querySelectorAll(
         'link[rel="stylesheet"]'
@@ -117,7 +99,7 @@
 
     ).some(link => link.href === url);
 
-    if (existing) return;
+    if (exists) return;
 
     const stylesheet =
       document.createElement("link");
@@ -131,6 +113,48 @@
   }
 
   loadCSS("animations.css");
+
+  loadCSS("showcase.css");
+
+  // ==========================================
+  // FAVICON AND SLEEPING MUFFIN
+  // ==========================================
+
+  const favicon =
+
+    document.querySelector(
+      'link[rel="icon"]'
+    ) ||
+
+    document.createElement("link");
+
+  favicon.rel = "icon";
+
+  favicon.type = "image/svg+xml";
+
+  function updateFavicon() {
+
+    const filename = document.hidden
+
+      ? "assets/sleep.svg"
+
+      : "assets/favicon.svg";
+
+    favicon.href = new URL(
+      filename,
+      base
+    ).href;
+
+  }
+
+  updateFavicon();
+
+  document.head.append(favicon);
+
+  document.addEventListener(
+    "visibilitychange",
+    updateFavicon
+  );
 
   // ==========================================
   // THEME SWITCHER
@@ -149,11 +173,8 @@
     try {
 
       localStorage.setItem(
-
         storageKey,
-
         preferredTheme
-
       );
 
     } catch {}
@@ -163,26 +184,23 @@
   }
 
   // ==========================================
-  // SCRIPT LOADER
+  // JAVASCRIPT LOADER
   // ==========================================
 
-  function loadScript(filename, fallback) {
+  function loadScript(filename) {
 
     const url = new URL(
-
       filename,
-
       base
-
     ).href;
 
-    const existing = Array.from(
+    const exists = Array.from(
 
       document.scripts
 
     ).some(script => script.src === url);
 
-    if (existing) return;
+    if (exists) return;
 
     const script =
       document.createElement("script");
@@ -191,21 +209,14 @@
 
     script.async = false;
 
-    if (fallback) {
+    script.addEventListener("error", () => {
 
-      script.addEventListener(
-
-        "error",
-
-        fallback,
-
-        {
-          once: true
-        }
-
+      console.warn(
+        "Could not load:",
+        filename
       );
 
-    }
+    });
 
     document.head.append(script);
 
@@ -229,99 +240,33 @@
 
       ).forEach(button => {
 
-        button.hidden = false;
-
         button.addEventListener(
-
           "click",
-
           toggleTheme
-
         );
 
       });
 
-      // ======================================
-      // SHARED NAVIGATION
-      // ======================================
+      // Navigation and reading progress
 
       loadScript("navigation.js");
 
-      // ======================================
-      // TRAVELLING COMPANION
-      // ======================================
+      // Travelling cat
 
       loadScript("companion.js");
 
-      // ======================================
-      // RESEARCH SHOWCASE
-      // ======================================
+      // Publication illustrations,
+      // project gallery and article demos
 
-      const homepage = Boolean(
+      loadScript("showcase.js");
 
-        document.querySelector(".scene")
-
-      );
-
-      const hasShowcase = Boolean(
-
-        document.querySelector(
-
-          ".gallery, .journey, " +
-
-          "[data-art], [data-demo], " +
-
-          "[data-search]"
-
-        )
-
-      );
-
-      const article = Boolean(
-
-        document.querySelector(
-          ".project-article"
-        )
-
-      );
-
-      if (hasShowcase || article) {
-
-        loadCSS("showcase.css");
-
-        loadScript(
-
-          "showcase.js",
-
-          () => {
-
-            if (homepage) {
-
-              loadScript("previews.js");
-
-            }
-
-          }
-
-        );
-
-      } else if (homepage) {
-
-        loadScript("previews.js");
-
-      }
-
-      // ======================================
-      // MUFFIN PERSONALITY AND STATISTICS
-      // ======================================
+      // Muffin's personality and statistics
 
       loadScript("muffin.js");
 
-      // ======================================
-      // HOMEPAGE INTERACTIONS
-      // ======================================
+      // Homepage-only features
 
-      if (homepage) {
+      if (document.querySelector(".scene")) {
 
         loadScript("terminal.js");
 
