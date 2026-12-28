@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+  <meta name="description"
+        content="Two approaches to building conversational agents with personality, from PyTorch intent classification to persona prompting with Llama 3.2.">
+
+  <title>T2 &amp; Baymax 3.0 — Divyansh Pathak</title>
+
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+
+<body data-source="projects/t2-baymax.html">
+
+  <a class="skip" href="#main">
+    Skip to content
+  </a>
+
+  <header class="site-header">
+
+    <div class="wrap">
+
+      <a class="brand" href="../index.html">
+        <span aria-hidden="true">द</span>
+        Divyansh
+      </a>
+
+      <div class="header-controls">
+
+        <nav aria-label="Main navigation">
+          <a href="../index.html#publications">Publications</a>
+          <a href="../index.html#research">Research</a>
+          <a href="../index.html#projects">Projects</a>
+          <a href="../index.html#contact">Contact</a>
+        </nav>
+
+        <a class="cv" href="../cv.pdf">
+          Résumé
+        </a>
+
+        <button
+          aria-label="Dark mode"
+          class="theme-toggle"
+          type="button"
+          data-theme-toggle
+          aria-pressed="false"
+          hidden>
+          <span aria-hidden="true"></span>
+        </button>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main id="main" class="wrap">
+
+    <article class="project-article">
+
+      <header>
+
+        <p class="eyebrow">
+          Conversational AI · Personal experiments
+        </p>
+
+        <h1>T2 &amp; Baymax 3.0</h1>
+
+        <p class="lead">
+          Two experiments in giving a chatbot a personality,
+          from building an intent classifier in PyTorch to
+          shaping the behaviour of a language model through
+          prompting.
+        </p>
+
+        <div class="links" style="margin-top:1.25rem">
+
+          <a href="https://github.com/tituatgithub/baymax3.0">
+            Baymax 3.0 ↗
+          </a>
+
+          <a href="https://github.com/tituatgithub/T2-persona-based-bot">
+            T2 ↗
+          </a>
+
+        </div>
+
+      </header>
+
+      <section>
+
+        <h2>Where does personality come from?</h2>
+
+        <p>
+          A chatbot can understand a greeting and still
+          sound completely generic. I wanted to explore
+          what makes a conversational agent feel familiar,
+          whether through its vocabulary, humour or the
+          way it responds to everyday questions.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>Baymax 3.0</h2>
+
+        <p>
+          Baymax was my experiment with building a chatbot
+          using PyTorch and a relatively simple natural
+          language processing pipeline.
+        </p>
+
+        <p style="margin-top:1rem">
+          I used tokenization, stemming and bag-of-words
+          representations to convert user messages into
+          numerical features for intent classification.
+        </p>
+
+        <p style="margin-top:1rem">
+          The predicted intent determined which set of
+          responses the chatbot could draw from. This
+          made it easy to introduce personalised replies,
+          familiar expressions and inside jokes.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>T2</h2>
+
+        <p>
+          With T2, I explored a different way of expressing
+          personality using Llama 3.2 1B Instruct.
+        </p>
+
+        <p style="margin-top:1rem">
+          Instead of writing individual responses for
+          every intent, I used prompting to describe the
+          persona and guide how the model should respond.
+          I built a Gradio interface to interact with it.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>Two approaches to the same problem</h2>
+
+        <p>
+          Baymax gave me direct control over the responses
+          the chatbot could produce. T2 gave the model
+          more freedom to generate responses while making
+          personality a question of instruction design.
+        </p>
+
+        <p style="margin-top:1rem">
+          Together, these projects illustrate how much
+          the design of a conversational agent changes
+          when moving from classification to generation.
+        </p>
+
+      </section>
+
+      <section>
+
+        <h2>Built with</h2>
+
+        <p>
+          Python · PyTorch · NLP · Llama 3.2 ·
+          Gradio · Prompt engineering
+        </p>
+
+      </section>
+
+    </article>
+
+  </main>
+
+  <footer class="site-footer">
+
+    <div class="wrap">
+
+      <span>Divyansh Pathak</span>
+
+      <a href="../index.html#projects">
+        Back to projects
+      </a>
+
+    </div>
+
+  </footer>
+
+  <script src="../edit.js"></script>
+
+</body>
+</html>
