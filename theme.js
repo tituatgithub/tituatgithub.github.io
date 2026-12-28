@@ -5,11 +5,8 @@
   // ==========================================
 
   const base = new URL(
-
     ".",
-
     document.currentScript.src
-
   );
 
   const root = document.documentElement;
@@ -17,32 +14,21 @@
   const storageKey =
     "divyansh-portfolio-theme";
 
-  const systemTheme = window.matchMedia(
-
+  const systemTheme = matchMedia(
     "(prefers-color-scheme: dark)"
-
   );
 
   let preferredTheme;
 
-  // ==========================================
-  // LOAD SAVED THEME
-  // ==========================================
-
   try {
 
-    preferredTheme = localStorage.getItem(
-      storageKey
-    );
+    preferredTheme =
+      localStorage.getItem(storageKey);
 
-  } catch {
-
-    // Continue when storage is unavailable.
-
-  }
+  } catch {}
 
   // ==========================================
-  // DETERMINE CURRENT THEME
+  // DETERMINE THEME
   // ==========================================
 
   function currentTheme() {
@@ -95,20 +81,15 @@
 
   }
 
-  // Apply theme before the page becomes visible.
-
   applyTheme();
 
   systemTheme.addEventListener(
-
     "change",
-
     applyTheme
-
   );
 
   // ==========================================
-  // LOAD SHARED ANIMATIONS
+  // ANIMATION STYLESHEET
   // ==========================================
 
   const stylesheet =
@@ -127,7 +108,7 @@
   document.head.append(stylesheet);
 
   // ==========================================
-  // TOGGLE THEME
+  // SWITCH THEME
   // ==========================================
 
   function toggleTheme() {
@@ -150,18 +131,14 @@
 
       );
 
-    } catch {
-
-      // Continue without saving preferences.
-
-    }
+    } catch {}
 
     applyTheme();
 
   }
 
   // ==========================================
-  // SHARED SCRIPT LOADER
+  // SCRIPT LOADER
   // ==========================================
 
   function loadScript(filename) {
@@ -170,11 +147,8 @@
       document.createElement("script");
 
     script.src = new URL(
-
       filename,
-
       base
-
     ).href;
 
     script.async = false;
@@ -195,10 +169,6 @@
 
       applyTheme();
 
-      // ======================================
-      // HEADER AND LAMP THEME SWITCHES
-      // ======================================
-
       document.querySelectorAll(
 
         "[data-theme-toggle]"
@@ -217,31 +187,21 @@
 
       });
 
-      // ======================================
-      // EVERY PAGE
-      // ======================================
-
-      // Floating navigation and reading progress
+      // Available across every page
 
       loadScript("navigation.js");
 
-      // Travelling cat companion
-
       loadScript("companion.js");
 
-      // ======================================
-      // HOMEPAGE ONLY
-      // ======================================
+      // Homepage interactions
 
       if (document.querySelector(".scene")) {
 
-        // Article previews
-
         loadScript("previews.js");
 
-        // Interactive laptop terminal
-
         loadScript("terminal.js");
+
+        loadScript("meteors.js");
 
       }
 
