@@ -1,41 +1,49 @@
 (() => {
 
-  // ========================================
+  // ==========================================
   // WEBSITE ROOT
-  // ========================================
+  // ==========================================
 
   const base = new URL(
+
     ".",
+
     document.currentScript.src
+
   );
 
-  const root =
-    document.documentElement;
+  const root = document.documentElement;
 
   const storageKey =
     "divyansh-portfolio-theme";
 
-  const systemTheme =
-    window.matchMedia(
-      "(prefers-color-scheme: dark)"
-    );
+  const systemTheme = window.matchMedia(
+
+    "(prefers-color-scheme: dark)"
+
+  );
 
   let preferredTheme;
 
-  // ========================================
+  // ==========================================
   // LOAD SAVED THEME
-  // ========================================
+  // ==========================================
 
   try {
 
-    preferredTheme =
-      localStorage.getItem(storageKey);
+    preferredTheme = localStorage.getItem(
+      storageKey
+    );
 
   } catch {
 
     // Continue when storage is unavailable.
 
   }
+
+  // ==========================================
+  // DETERMINE CURRENT THEME
+  // ==========================================
 
   function currentTheme() {
 
@@ -57,9 +65,9 @@
 
   }
 
-  // ========================================
+  // ==========================================
   // APPLY THEME
-  // ========================================
+  // ==========================================
 
   function applyTheme() {
 
@@ -68,7 +76,9 @@
     root.dataset.theme = theme;
 
     document.querySelectorAll(
+
       "[data-theme-toggle]"
+
     ).forEach(button => {
 
       button.hidden = false;
@@ -85,18 +95,21 @@
 
   }
 
-  // Apply before the page becomes visible.
+  // Apply theme before the page becomes visible.
 
   applyTheme();
 
   systemTheme.addEventListener(
+
     "change",
+
     applyTheme
+
   );
 
-  // ========================================
-  // LOAD THE ANIMATION STYLESHEET
-  // ========================================
+  // ==========================================
+  // LOAD SHARED ANIMATIONS
+  // ==========================================
 
   const stylesheet =
     document.createElement("link");
@@ -104,33 +117,42 @@
   stylesheet.rel = "stylesheet";
 
   stylesheet.href = new URL(
+
     "animations.css",
+
     base
+
   ).href;
 
   document.head.append(stylesheet);
 
-  // ========================================
-  // THEME TOGGLE
-  // ========================================
+  // ==========================================
+  // TOGGLE THEME
+  // ==========================================
 
   function toggleTheme() {
 
     preferredTheme =
+
       currentTheme() === "dark"
+
         ? "light"
+
         : "dark";
 
     try {
 
       localStorage.setItem(
+
         storageKey,
+
         preferredTheme
+
       );
 
     } catch {
 
-      // Continue without saved preferences.
+      // Continue without saving preferences.
 
     }
 
@@ -138,9 +160,9 @@
 
   }
 
-  // ========================================
-  // LOAD ADDITIONAL JAVASCRIPT
-  // ========================================
+  // ==========================================
+  // SHARED SCRIPT LOADER
+  // ==========================================
 
   function loadScript(filename) {
 
@@ -148,8 +170,11 @@
       document.createElement("script");
 
     script.src = new URL(
+
       filename,
+
       base
+
     ).href;
 
     script.async = false;
@@ -158,44 +183,70 @@
 
   }
 
-  // ========================================
+  // ==========================================
   // INITIALIZE WEBSITE
-  // ========================================
+  // ==========================================
 
   document.addEventListener(
+
     "DOMContentLoaded",
+
     () => {
 
       applyTheme();
 
+      // ======================================
+      // HEADER AND LAMP THEME SWITCHES
+      // ======================================
+
       document.querySelectorAll(
+
         "[data-theme-toggle]"
+
       ).forEach(button => {
 
         button.hidden = false;
 
         button.addEventListener(
+
           "click",
+
           toggleTheme
+
         );
 
       });
 
-      // Navigation works on every page.
+      // ======================================
+      // EVERY PAGE
+      // ======================================
+
+      // Floating navigation and reading progress
 
       loadScript("navigation.js");
 
-      // These features are homepage-only.
+      // Travelling cat companion
+
+      loadScript("companion.js");
+
+      // ======================================
+      // HOMEPAGE ONLY
+      // ======================================
 
       if (document.querySelector(".scene")) {
 
+        // Article previews
+
         loadScript("previews.js");
+
+        // Interactive laptop terminal
 
         loadScript("terminal.js");
 
       }
 
     }
+
   );
 
 })();
