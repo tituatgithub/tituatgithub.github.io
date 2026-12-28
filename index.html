@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
   <meta charset="utf-8">
 
   <meta
@@ -10,7 +11,7 @@
 
   <meta
     name="description"
-    content="Divyansh Pathak, IISER Bhopal. Research on multilingual language models, mechanistic interpretability, and robot instruction following.">
+    content="Divyansh Pathak, IISER Bhopal. Research on multilingual language models, mechanistic interpretability and vision-language-action models.">
 
   <meta name="author" content="Divyansh Pathak">
 
@@ -20,9 +21,57 @@
     rel="canonical"
     href="https://tituatgithub.github.io/">
 
+  <!-- Favicon -->
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="/assets/favicon.svg">
+
+  <!-- Social sharing preview -->
+
+  <meta
+    property="og:type"
+    content="website">
+
+  <meta
+    property="og:title"
+    content="Divyansh Pathak">
+
+  <meta
+    property="og:description"
+    content="Multilingual NLP, mechanistic interpretability and robot instruction following. IISER Bhopal.">
+
+  <meta
+    property="og:url"
+    content="https://tituatgithub.github.io/">
+
+  <meta
+    property="og:image"
+    content="https://tituatgithub.github.io/night.webp">
+
+  <meta
+    property="og:image:alt"
+    content="A moonlit lakeside workspace with Muffin the cat">
+
+  <meta
+    name="twitter:card"
+    content="summary_large_image">
+
+  <meta
+    name="twitter:title"
+    content="Divyansh Pathak">
+
+  <meta
+    name="twitter:image"
+    content="https://tituatgithub.github.io/night.webp">
+
+  <!-- Styles and theme -->
+
   <link rel="stylesheet" href="./style.css">
 
   <script src="./theme.js"></script>
+
 </head>
 
 <body data-source="index.html">
@@ -71,9 +120,9 @@
         </a>
 
         <button
-          aria-label="Dark mode"
           class="theme-toggle"
           type="button"
+          aria-label="Dark mode"
           data-theme-toggle
           aria-pressed="false"
           hidden>
@@ -100,8 +149,6 @@
 
       <div class="wrap">
 
-        <!-- Profile photograph -->
-
         <div class="portrait" hidden>
 
           <img
@@ -113,39 +160,24 @@
 
         </div>
 
-        <!-- Affiliation -->
-
         <p class="eyebrow">
           RPEI Lab &nbsp; / &nbsp; IISER Bhopal
         </p>
 
-        <!-- Name -->
-
-        <h1 id="name">
-          Divyansh Pathak
-        </h1>
-
-        <!-- Introduction -->
+        <h1 id="name">Divyansh Pathak</h1>
 
         <p class="lead">
-          I’m a master’s student at IISER Bhopal,
-          working on multilingual language models,
-          cross-lingual knowledge consistency, and
-          language understanding in
-          Vision-Language-Action models, with a
-          focus on Indian languages.
+          I’m a master’s student at IISER Bhopal.
+          I study how language models recall
+          knowledge across languages and how
+          vision–language–action models understand
+          instructions in Indian languages.
         </p>
-
-        <!-- Main actions -->
 
         <div class="actions">
 
-          <a
-            class="primary"
-            href="#research">
-
+          <a class="primary" href="#research">
             Explore research
-
           </a>
 
           <a
@@ -158,7 +190,7 @@
 
         </div>
 
-        <!-- Academic and professional profiles -->
+        <!-- Academic profiles -->
 
         <div class="profiles">
 
@@ -202,13 +234,9 @@
 
       </div>
 
-      <!-- ====================================
-           INTERACTIVE LANDSCAPE
-      ===================================== -->
+      <!-- Interactive landscape -->
 
       <div class="scene">
-
-        <!-- Day background -->
 
         <img
           src="./day.webp"
@@ -216,8 +244,6 @@
           height="809"
           alt=""
           draggable="false">
-
-        <!-- Night background -->
 
         <img
           class="night"
@@ -227,7 +253,7 @@
           alt=""
           draggable="false">
 
-        <!-- Interactive lamp -->
+        <!-- Lamp -->
 
         <button
           class="spot lamp"
@@ -239,13 +265,13 @@
           hidden>
         </button>
 
-        <!-- Interactive cat -->
+        <!-- Muffin -->
 
         <button
           class="spot cat"
           type="button"
-          aria-label="Pet the cat"
-          title="Pet the cat"
+          aria-label="Pet Muffin"
+          title="Pet Muffin!"
           hidden>
 
           <span aria-hidden="true">♥</span>
@@ -255,6 +281,25 @@
       </div>
 
     </section>
+
+    <!-- ======================================
+         PORTFOLIO SEARCH
+    ======================================= -->
+
+    <div class="finder wrap">
+
+      <button
+        class="search-button"
+        type="button"
+        data-search
+        hidden>
+
+        Search papers and projects
+        <kbd>/</kbd>
+
+      </button>
+
+    </div>
 
     <!-- ======================================
          PUBLICATIONS
@@ -271,109 +316,220 @@
 
       <div>
 
-        <!-- Publication 1 -->
+        <!-- INDICKLAR -->
 
-        <article class="entry">
+        <article class="entry paper">
 
-          <p class="venue">
-            Findings of EMNLP 2026
-          </p>
+          <div
+            class="plate"
+            data-art="0"
+            aria-hidden="true">
+          </div>
 
-          <h3>
-            Evaluating Cross-lingual Knowledge
-            Consistency in Code-Mixed vis-à-vis
-            Indian Languages using IndicKLAR
-          </h3>
+          <div class="paper-copy">
 
-          <p class="muted">
-            Debajyoti Mazumder,
-            <strong>Divyansh Pathak</strong>,
-            P. Kodali, A. Joshi, A. Agarwal,
-            and J. Patro
-          </p>
+            <p class="venue">
+              Findings of EMNLP 2026
+            </p>
 
-          <p>
-            IndicKLAR benchmarks factual recall
-            across 18 Indian languages and includes
-            human-verified code-mixed variants for
-            11 language pairs.
-          </p>
+            <h3>
 
-          <div class="links">
+              <a href="/publications/indicklar.html">
+
+                Evaluating Cross-lingual Knowledge
+                Consistency in Code-Mixed vis-a-vis
+                Indian Languages using IndicKLAR
+
+              </a>
+
+            </h3>
+
+            <p class="muted">
+
+              Debajyoti Mazumder,
+              <strong>Divyansh Pathak</strong>,
+              Prashant Kodali,
+              Aditya Joshi,
+              Akshay Agarwal,
+              Jasabanta Patro
+
+            </p>
+
+            <p>
+
+              We investigate how consistently
+              language models recall facts across
+              18 Indian languages and 11
+              code-mixed language pairs.
+
+            </p>
+
+            <details>
+
+              <summary>
+                What we found
+              </summary>
+
+              <p>
+
+                Across nine open-weight models,
+                code-mixed questions substantially
+                reduced the factual recall gap,
+                bringing accuracy within about
+                five percentage points of English.
+
+              </p>
+
+            </details>
 
             <a
-              href="https://aclanthology.org/2026.findings-emnlp.1655/"
-              aria-label="IndicKLAR paper"
-              target="_blank"
-              rel="noopener noreferrer">
+              class="read-link"
+              href="/publications/indicklar.html">
 
-              Paper
+              Explore the research →
 
             </a>
 
-            <a
-              href="https://github.com/debajyotimaz/IndicKLAR_EMNLP_2026"
-              aria-label="IndicKLAR code"
-              target="_blank"
-              rel="noopener noreferrer">
+            <div class="links">
 
-              Code
+              <a
+                href="https://aclanthology.org/2026.findings-emnlp.1655/"
+                target="_blank"
+                rel="noopener noreferrer">
 
-            </a>
+                Paper
+
+              </a>
+
+              <a
+                href="https://github.com/debajyotimaz/IndicKLAR_EMNLP_2026"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Code
+
+              </a>
+
+              <button
+                class="cite-button"
+                type="button"
+                data-cite="indicklar">
+
+                Copy BibTeX
+
+              </button>
+
+            </div>
 
           </div>
 
         </article>
 
-        <!-- Publication 2 -->
+        <!-- NEITHER HERE NOR THERE -->
 
-        <article class="entry">
+        <article class="entry paper">
 
-          <p class="venue">
-            Findings of EMNLP 2026
-          </p>
+          <div
+            class="plate"
+            data-art="1"
+            aria-hidden="true">
+          </div>
 
-          <h3>
-            Neither Here Nor There: Cross-Lingual
-            Representation Dynamics of Code-Mixed
-            Text — A Hindi–English Case Study
-          </h3>
+          <div class="paper-copy">
 
-          <p class="muted">
-            Debajyoti Mazumder,
-            <strong>Divyansh Pathak</strong>,
-            P. Kodali, and J. Patro
-          </p>
+            <p class="venue">
+              Findings of EMNLP 2026
+            </p>
 
-          <p>
-            We compare how multilingual encoders
-            represent parallel English, Hindi, and
-            Hindi–English code-mixed text using
-            representation similarity, token
-            saliency, and uncertainty.
-          </p>
+            <h3>
 
-          <div class="links">
+              <a
+                href="/publications/neither-here-nor-there.html">
+
+                Neither Here Nor There:
+                Cross-Lingual Representation
+                Dynamics of Code-Mixed Text —
+                A Hindi–English Case Study
+
+              </a>
+
+            </h3>
+
+            <p class="muted">
+
+              Debajyoti Mazumder,
+              <strong>Divyansh Pathak</strong>,
+              Prashant Kodali,
+              Jasabanta Patro
+
+            </p>
+
+            <p>
+
+              We study how multilingual encoders
+              represent English, Hindi and
+              Hindi–English code-mixed sentences.
+
+            </p>
+
+            <details>
+
+              <summary>
+                What we found
+              </summary>
+
+              <p>
+
+                Standard encoders showed weaker
+                alignment between code-mixed
+                representations and their
+                constituent languages. Our
+                trilingual alignment objective
+                improved this balance and helped
+                downstream classification tasks.
+
+              </p>
+
+            </details>
 
             <a
-              href="https://aclanthology.org/2026.findings-emnlp.1748/"
-              aria-label="Neither Here Nor There paper"
-              target="_blank"
-              rel="noopener noreferrer">
+              class="read-link"
+              href="/publications/neither-here-nor-there.html">
 
-              Paper
+              Explore the research →
 
             </a>
 
-            <a
-              href="https://github.com/debajyotimaz/tri_align_EMNLP_2026"
-              aria-label="Neither Here Nor There code"
-              target="_blank"
-              rel="noopener noreferrer">
+            <div class="links">
 
-              Code
+              <a
+                href="https://aclanthology.org/2026.findings-emnlp.1748/"
+                target="_blank"
+                rel="noopener noreferrer">
 
-            </a>
+                Paper
+
+              </a>
+
+              <a
+                href="https://github.com/debajyotimaz/tri_align_EMNLP_2026"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Code
+
+              </a>
+
+              <button
+                class="cite-button"
+                type="button"
+                data-cite="neither">
+
+                Copy BibTeX
+
+              </button>
+
+            </div>
 
           </div>
 
@@ -384,7 +540,7 @@
     </section>
 
     <!-- ======================================
-         RESEARCH
+         RESEARCH JOURNEY
     ======================================= -->
 
     <section
@@ -396,9 +552,9 @@
         Research
       </h2>
 
-      <div>
+      <div class="journey">
 
-        <!-- BS Thesis -->
+        <!-- BS THESIS -->
 
         <article class="entry">
 
@@ -408,30 +564,36 @@
 
           <h3>
 
-            <a href="./projects/codemix-as-a-bridge.html">
+            <a href="/projects/codemix-as-a-bridge.html">
+
               CodeMix as a Bridge
+
             </a>
 
           </h3>
 
           <p>
+
             I used logit-lens and token-rank
             analysis to study how multilingual
-            LLMs retrieve factual answers across
-            languages.
+            language models retrieve factual
+            answers across languages.
+
           </p>
 
           <div class="links">
 
-            <a href="./projects/codemix-as-a-bridge.html">
-              Read more
+            <a href="/projects/codemix-as-a-bridge.html">
+
+              Read more →
+
             </a>
 
           </div>
 
         </article>
 
-        <!-- Multilingual VLA Research -->
+        <!-- MULTILINGUAL VLA -->
 
         <article class="entry">
 
@@ -441,28 +603,39 @@
 
           <h3>
 
-            <a href="./projects/multilingual-vla.html">
+            <a href="/projects/multilingual-vla.html">
+
               Multilinguality in
               vision–language–action models
+
             </a>
 
           </h3>
 
           <p>
+
             I’m studying whether robot policies
             can follow instructions across Indian
             languages. My initial LIBERO Spatial
-            experiments compare English, Hindi,
-            and Hinglish in OpenVLA-OFT. The
-            ongoing work extends the evaluation
-            across Indian languages and includes
-            π₀.₅.
+            experiments compare English, Hindi
+            and Hinglish in OpenVLA-OFT.
+
+          </p>
+
+          <p>
+
+            The ongoing work extends this evaluation
+            to more Indian languages and other
+            architectures, including π₀.₅.
+
           </p>
 
           <div class="links">
 
-            <a href="./projects/multilingual-vla.html">
-              Read more
+            <a href="/projects/multilingual-vla.html">
+
+              Read more →
+
             </a>
 
           </div>
@@ -474,7 +647,7 @@
     </section>
 
     <!-- ======================================
-         PROJECTS
+         PROJECT GALLERY
     ======================================= -->
 
     <section
@@ -486,11 +659,17 @@
         Projects
       </h2>
 
-      <div>
+      <div class="gallery">
 
-        <!-- ActionSIC -->
+        <!-- ACTIONSIC -->
 
         <article class="entry">
+
+          <div
+            class="plate"
+            data-art="4"
+            aria-hidden="true">
+          </div>
 
           <p class="venue">
             Model compression
@@ -498,33 +677,41 @@
 
           <h3>
 
-            <a href="./projects/actionsic.html">
+            <a href="/projects/actionsic.html">
               ActionSIC
             </a>
 
           </h3>
 
           <p>
+
             Action-aware post-training quantization
-            for the 7B OpenVLA-OFT policy. At 3.0
-            bits per weight, the policy achieved
-            96.2% mean task success across 4,000
-            LIBERO episodes.
+            for the 7B OpenVLA-OFT policy.
+            At 3.0 bits per weight, the policy
+            achieved 96.2% mean task success
+            across 4,000 LIBERO episodes.
+
           </p>
 
           <div class="links">
 
-            <a href="./projects/actionsic.html">
-              Read more
+            <a href="/projects/actionsic.html">
+              Read more →
             </a>
 
           </div>
 
         </article>
 
-        <!-- Muffin Tools -->
+        <!-- MUFFIN TOOLS -->
 
         <article class="entry">
+
+          <div
+            class="plate"
+            data-art="5"
+            aria-hidden="true">
+          </div>
 
           <p class="venue">
             Browser-based data tools
@@ -532,23 +719,25 @@
 
           <h3>
 
-            <a href="./projects/muffin-tools.html">
+            <a href="/projects/muffin-tools.html">
               Muffin Tools
             </a>
 
           </h3>
 
           <p>
+
             A browser-based toolbox for data
             conversion, notebook cleanup,
-            visualization, and PDF editing.
+            visualization and PDF editing.
             Files are processed locally.
+
           </p>
 
           <div class="links">
 
-            <a href="./projects/muffin-tools.html">
-              Read more
+            <a href="/projects/muffin-tools.html">
+              Read more →
             </a>
 
             <a
@@ -556,7 +745,7 @@
               target="_blank"
               rel="noopener noreferrer">
 
-              Visit Muffin Tools
+              Open tool ↗
 
             </a>
 
@@ -564,9 +753,15 @@
 
         </article>
 
-        <!-- IndoML Datathon -->
+        <!-- INDOML -->
 
         <article class="entry">
+
+          <div
+            class="plate"
+            data-art="6"
+            aria-hidden="true">
+          </div>
 
           <p class="venue">
             Natural language processing
@@ -574,31 +769,42 @@
 
           <h3>
 
-            <a href="./projects/indoml-datathon.html">
+            <a href="/projects/indoml-datathon.html">
+
               IndoML Datathon 2025
+
             </a>
 
           </h3>
 
           <p>
-            An AI tutor response classifier that
-            reached 0.70 macro F1 and 0.87
-            accuracy on the Track 1 test set.
+
+            An AI tutor response classifier
+            that reached 0.70 macro F1 and
+            87% accuracy on the Track 1
+            test set.
+
           </p>
 
           <div class="links">
 
-            <a href="./projects/indoml-datathon.html">
-              Read more
+            <a href="/projects/indoml-datathon.html">
+              Read more →
             </a>
 
           </div>
 
         </article>
 
-        <!-- EcoSphere X -->
+        <!-- ECOSPHERE X -->
 
         <article class="entry">
+
+          <div
+            class="plate"
+            data-art="7"
+            aria-hidden="true">
+          </div>
 
           <p class="venue">
             Geospatial machine learning
@@ -606,32 +812,41 @@
 
           <h3>
 
-            <a href="./projects/ecosphere-x.html">
+            <a href="/projects/ecosphere-x.html">
               EcoSphere X
             </a>
 
           </h3>
 
           <p>
+
             A multimodal crisis analysis system
-            that combines satellite imagery,
-            environmental indices, and geospatial
-            records.
+            combining satellite imagery,
+            environmental indices and geospatial
+            records to support city-level
+            risk assessment.
+
           </p>
 
           <div class="links">
 
-            <a href="./projects/ecosphere-x.html">
-              Read more
+            <a href="/projects/ecosphere-x.html">
+              Read more →
             </a>
 
           </div>
 
         </article>
 
-        <!-- National Road Safety Hackathon -->
+        <!-- ROAD SAFETY -->
 
         <article class="entry">
+
+          <div
+            class="plate"
+            data-art="8"
+            aria-hidden="true">
+          </div>
 
           <p class="venue">
             Retrieval-augmented generation
@@ -639,23 +854,27 @@
 
           <h3>
 
-            <a href="./projects/road-safety.html">
+            <a href="/projects/road-safety.html">
+
               National Road Safety Hackathon
+
             </a>
 
           </h3>
 
           <p>
+
             A retrieval system over more than
             10,000 crash reports that combines
             accident narratives with structured
-            records.
+            records for zone-level risk analysis.
+
           </p>
 
           <div class="links">
 
-            <a href="./projects/road-safety.html">
-              Read more
+            <a href="/projects/road-safety.html">
+              Read more →
             </a>
 
           </div>
@@ -682,37 +901,35 @@
       <div class="contact">
 
         <p>
+
           I’m pursuing a BS–MS in Data Science
           and Engineering at IISER Bhopal,
           advised by Dr. Sundaram Muthu at
           the RPEI Lab.
+
         </p>
 
         <p>
+
           Working on multilingual NLP,
-          interpretability, language models,
+          interpretability, language models
           or robotics? I’d love to hear from you.
+
         </p>
 
         <div class="links">
 
-          <!-- Email -->
-
           <a
-            href="mailto:divyansh22@iiserb.ac.in"
-            aria-label="Email Divyansh Pathak">
+            href="mailto:divyansh22@iiserb.ac.in">
 
             divyansh22@iiserb.ac.in
 
           </a>
 
-          <!-- LinkedIn -->
-
           <a
             href="https://www.linkedin.com/in/divyansh-p-83a513332/"
             target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Connect with Divyansh on LinkedIn">
+            rel="noopener noreferrer">
 
             LinkedIn ↗
 
@@ -724,6 +941,24 @@
 
     </section>
 
+    <!-- ======================================
+         INTERACTIVE LAKESIDE FOOTER
+    ======================================= -->
+
+    <div class="shore">
+
+      <button
+        type="button"
+        aria-label="Launch a boat across the lake"
+        title="Send a boat across the lake"
+        hidden>
+
+        ⛵
+
+      </button>
+
+    </div>
+
   </main>
 
   <!-- ======================================
@@ -734,9 +969,7 @@
 
     <div class="wrap">
 
-      <span>
-        Divyansh Pathak
-      </span>
+      <span>Divyansh Pathak</span>
 
       <a href="#top">
         Back to top ↑
@@ -747,7 +980,7 @@
   </footer>
 
   <!-- ======================================
-       JAVASCRIPT
+       HOMEPAGE JAVASCRIPT
   ======================================= -->
 
   <script src="./hero.js"></script>
